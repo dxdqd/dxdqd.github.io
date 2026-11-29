@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>大小地球队 · 官方网站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%232b241d' stroke-width='2.3'/%3E%3Ccircle cx='16' cy='16' r='3.8' fill='%232b241d'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5.6' transform='rotate(-28,16,16)' fill='none' stroke='%232b241d' stroke-width='1.4' opacity='.75'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe4cb;
+    --paper-soft:#f8f1df;
+    --paper-deep:#e2d4ac;
+    --ink:#2b241d;
+    --ink-dim:#6c6151;
+    --ink-faint:#9a8f78;
+    --line:rgba(43,36,29,.22);
+    --line-soft:rgba(43,36,29,.12);
+    --red:#8a3a2c;
+    --red-tint:rgba(138,58,44,.12);
+    --gold:#8f6a1e;
+    --gold-tint:rgba(143,106,30,.14);
+    --teal:#2f6358;
+    --teal-soft:#467f73;
+    --teal-tint:rgba(47,99,88,.13);
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:15.5px;line-height:1.85;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--teal);color:var(--paper-soft)}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  h1,h2,h3{font-family:var(--serif);color:var(--ink)}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 24px}
+
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:radial-gradient(rgba(43,36,29,.05) .7px, transparent .7px);
+    background-size:5px 5px;
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid transparent;cursor:pointer;font-family:var(--sans);
+    font-size:14px;font-weight:700;letter-spacing:.02em;
+    padding:11px 22px;border-radius:4px;text-decoration:none;
+    transition:background .2s ease, border-color .2s ease, transform .12s ease, box-shadow .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--teal);color:var(--paper-soft);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16)}
+  .btn-primary:hover{background:var(--teal-soft)}
+  .btn-primary:active{transform:translateY(2px);box-shadow:none}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-ghost:hover{background:rgba(43,36,29,.06);transform:translateY(-1px)}
+  .btn-ghost:active{transform:translateY(1px)}
+  .btn-ghost:disabled{opacity:.4;cursor:not-allowed}
+  .btn-gold{background:var(--gold);color:var(--paper-soft);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16)}
+  .btn-gold:hover{background:#a37b23}
+  .btn-gold:active{transform:translateY(2px);box-shadow:none}
+  .btn-gold:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .btn-sm{padding:8px 16px;font-size:13px}
+
+  .nav{position:sticky;top:0;z-index:100;background:rgba(239,228,203,.88);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .35s ease}
+  .nav.scrolled{box-shadow:0 8px 22px -16px rgba(43,36,29,.55)}
+  .nav-inner{max-width:760px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+    font-family:var(--serif);font-weight:700;font-size:15.5px;white-space:nowrap}
+  .brand svg{width:26px;height:26px;flex:none;overflow:visible;color:var(--teal);
+    transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+  .brand:hover svg{transform:rotate(22deg)}
+  .tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{color:var(--ink-dim);text-decoration:none;font-size:13.5px;font-weight:500;
+    padding:8px 2px;margin:0 9px;white-space:nowrap;border-bottom:2px solid transparent;
+    transition:color .2s ease, border-color .2s ease, transform .2s ease}
+  .tabs a:hover{color:var(--ink);transform:translateY(-1px)}
+  .tabs a.active{color:var(--teal);border-color:var(--teal)}
+
+  .hero{padding:56px 0 68px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero-copy>*{animation:riseIn .6s ease both}
+  .hero-copy>*:nth-child(1){animation-delay:.02s}
+  .hero-copy>*:nth-child(2){animation-delay:.08s}
+  .hero-copy>*:nth-child(3){animation-delay:.14s}
+  .hero-copy>*:nth-child(4){animation-delay:.2s}
+  .hero-copy>*:nth-child(5){animation-delay:.26s}
+  .hero-copy>*:nth-child(6){animation-delay:.32s}
+  .stamp-date{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;
+    font-size:12px;color:var(--ink-dim);margin-bottom:22px;transform:rotate(-1.5deg);
+  }
+  .stamp-date i{width:20px;height:20px;border-radius:50%;background:var(--teal-tint);
+    border:1px solid var(--teal);display:grid;place-items:center;font-style:normal;
+    font-size:10px;color:var(--teal);font-weight:700}
+  .hero-title{font-size:clamp(36px,6.4vw,54px);font-weight:900;line-height:1.2;letter-spacing:.02em}
+  .hero-en{margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--ink-faint)}
+  .hero-lead{margin-top:22px;font-size:15.5px;line-height:2;color:var(--ink-dim);max-width:460px}
+  .hero-lead b{color:var(--ink);font-weight:700}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .ledger-mini{
+    margin-top:36px;border:1px solid var(--line);border-radius:10px;
+    background:var(--paper-soft);max-width:420px;overflow:hidden;
+  }
+  .ledger-mini div{display:flex;justify-content:space-between;gap:12px;
+    padding:9px 16px;border-top:1px dashed var(--line-soft);font-size:13px}
+  .ledger-mini div:first-child{border-top:none}
+  .ledger-mini dt{color:var(--ink-dim)}
+  .ledger-mini dd{font-family:var(--serif);font-weight:700;color:var(--ink)}
+
+  .hero-visual{display:grid;place-items:center}
+  .emblem{width:min(280px,66vw);height:auto;color:var(--ink-faint);
+    animation:riseIn .7s ease .12s both}
+  .emblem-label{font-family:var(--serif);font-weight:700;fill:var(--ink)}
+
+  .section{padding:66px 0;border-top:1px dashed var(--line-soft)}
+  .sec-head{max-width:620px;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(21px,3vw,27px);font-weight:700;line-height:1.5}
+  .sec-desc{margin-top:12px;color:var(--ink-dim);font-size:14.3px;line-height:1.95}
+
+  .card{background:var(--paper-soft);border:1px solid var(--line);border-radius:12px;padding:24px 24px}
+  .cards{display:grid;gap:14px}
+  .cards-2{grid-template-columns:repeat(2,1fr)}
+  .cards-3{grid-template-columns:repeat(3,1fr)}
+  .card h3{font-size:15.5px;font-weight:700;margin-bottom:9px}
+  .card p{font-size:13.8px;color:var(--ink-dim);line-height:1.9}
+  .tag{display:inline-block;margin-top:13px;font-size:12.5px;font-weight:700}
+  .tag-easy{color:var(--teal)}
+  .tag-hard{color:var(--red)}
+
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .tl{position:relative;padding-bottom:30px}
+  .tl:last-child{padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:-29px;top:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--ink-faint)}
+  .tl.gold::before{border-color:var(--gold);background:var(--gold)}
+  .tl.red::before{border-color:var(--red);background:var(--red)}
+  .tl-year{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tl h3{font-size:16px;font-weight:700;margin-bottom:7px}
+  .tl p{font-size:13.8px;color:var(--ink-dim);line-height:1.9}
+  .tl-mark{font-size:12px;font-weight:700}
+  .tl-mark.gold{color:var(--gold)}
+  .tl-mark.red{color:var(--red)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{position:relative;padding:22px 20px;border-radius:12px;border:1px solid var(--line);
+    background:var(--paper-soft);overflow:hidden}
+  .step .num{position:absolute;right:10px;top:-6px;font-family:var(--serif);font-size:48px;
+    font-weight:900;color:var(--ink);opacity:.07;line-height:1}
+  .step h3{font-size:15.5px;font-weight:700;margin-bottom:7px}
+  .step p{font-size:13.3px;color:var(--ink-dim);line-height:1.85}
+  .step.active{border-color:var(--gold);background:var(--gold-tint)}
+  .step.active .num{color:var(--gold);opacity:.16}
+
+  .panel{border:1px solid var(--line);border-radius:12px;padding:24px 26px;background:var(--paper-soft)}
+  .panel h3{font-size:15px;font-weight:700;margin-bottom:10px}
+  .panel p{font-size:13.8px;color:var(--ink-dim);line-height:1.95}
+
+  .cta-row{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta-note{font-size:12.5px;color:var(--ink-faint)}
+
+  .rules{display:grid;gap:10px}
+  .rule{display:flex;gap:16px;align-items:flex-start;padding:17px 20px;border-radius:10px;
+    background:var(--paper-soft);border:1px solid var(--line);border-left:3px solid var(--teal)}
+  .rule .n{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--teal);min-width:22px}
+  .rule .t{font-size:14px;color:var(--ink);line-height:1.9}
+
+  .note{margin-top:18px;padding:13px 20px;border-radius:9px;font-size:13px;color:var(--ink-dim);
+    background:var(--teal-tint);border:1px dashed var(--teal)}
+
+  .deprecated{position:relative;margin-top:20px;padding:24px 26px;border-radius:12px;
+    border:1px dashed var(--red);background:var(--red-tint);overflow:hidden}
+  .deprecated .void-stamp{position:absolute;right:18px;top:14px;border:3px solid var(--red);
+    border-radius:8px;color:var(--red);font-weight:900;font-size:14px;padding:3px 10px;
+    transform:rotate(-9deg);opacity:.75}
+  .deprecated h4{font-size:14.5px;color:var(--red);margin-bottom:10px;font-weight:700}
+  .deprecated h4 s{font-weight:400;font-size:12.5px;opacity:.65}
+  .deprecated p{font-size:13.6px;color:var(--ink-dim);line-height:1.9;max-width:560px}
+  .deprecated .reason{margin-top:12px;padding-left:13px;border-left:2px solid var(--red);
+    font-size:12.8px;color:var(--ink-faint);line-height:1.9;max-width:560px}
+
+  .fire{display:flex;gap:20px;align-items:center;margin-top:20px;padding:24px 28px;
+    border-radius:12px;border:1px solid var(--line);background:var(--paper-soft)}
+  .fire-icon{font-size:34px;line-height:1;flex:none}
+  .fire h3{font-size:15.5px;margin-bottom:7px;font-weight:700}
+  .fire p{font-size:13.8px;color:var(--ink-dim);line-height:1.9}
+
+  .cs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cs-item{padding:26px;border-radius:12px;text-align:center;border:1px solid var(--line);background:var(--paper-soft)}
+  .cs-item .shape{display:block;font-size:26px;line-height:1;margin-bottom:12px}
+  .cs-item h3{font-size:15px;font-weight:700;margin-bottom:9px}
+  .cs-item p{font-size:13.5px;color:var(--ink-dim);line-height:1.9}
+  .cs-item.fang h3{color:var(--ink)}
+  .cs-item.yuan h3{color:var(--teal)}
+
+  .footer{border-top:1px dashed var(--line-soft);padding:48px 0 42px;text-align:center}
+  .footer svg{width:32px;height:32px;margin:0 auto 16px;color:var(--teal);overflow:visible;
+    transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+  .footer svg:hover{transform:rotate(360deg)}
+  .footer .f-meta{font-size:12px;color:var(--ink-faint);letter-spacing:.06em}
+
+  .quiz-view{min-height:100vh;display:flex;flex-direction:column}
+  .quiz-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;
+    padding:12px 20px;background:rgba(239,228,203,.92);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .quiz-top .q-title{flex:1;text-align:center;font-family:var(--serif);font-size:13.5px;
+    font-weight:700;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{background:transparent;border:1px solid var(--line);color:var(--ink-dim);
+    font-family:var(--sans);font-size:13px;padding:7px 13px;border-radius:7px;cursor:pointer;
+    transition:.2s;white-space:nowrap}
+  .icon-btn:hover{color:var(--ink);border-color:var(--ink)}
+
+  .quiz-main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:28px 20px 60px}
+
+  .quiz-card{position:relative;background:var(--paper-soft);border:1px solid var(--line);
+    border-radius:14px;padding:28px 26px 26px;
+    background-image:repeating-linear-gradient(var(--paper-soft) 0 37px, var(--line-soft) 37px 38px);
+    background-position:0 118px}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .pill{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--teal)}
+  .pill.gold{color:var(--gold)}
+  .mono{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--ink-dim)}
+
+  .quiz-bar{height:3px;background:var(--line-soft);margin-bottom:24px;border-radius:2px;overflow:hidden}
+  .quiz-bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s ease}
+
+  .q-label{font-size:12px;color:var(--ink-faint);margin-bottom:8px}
+  .q-text{font-family:var(--serif);font-size:18px;line-height:1.85;color:var(--ink);
+    margin-bottom:20px;min-height:66px;font-weight:700}
+
+  textarea{width:100%;min-height:170px;resize:none;background:transparent;
+    border:none;border-top:1px solid var(--line);padding:16px 0 0;color:var(--ink);
+    font-size:16px;line-height:37px;font-family:var(--sans);outline:none;overflow:hidden}
+  textarea::placeholder{color:var(--ink-faint)}
+
+  .quiz-actions{display:flex;gap:12px;margin-top:20px}
+  .quiz-actions .btn-primary{margin-left:auto}
+  .quiz-hint{margin-top:14px;font-size:11.5px;color:var(--ink-faint)}
+
+  .done-card{background:var(--paper-soft);border:1px solid var(--line);border-radius:14px;
+    padding:44px 28px 34px;text-align:center}
+  .done-icon{width:62px;height:62px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;
+    font-size:26px;color:var(--teal);border:3px double var(--teal)}
+  .done-card h2{font-size:19px;font-weight:900;margin-bottom:12px}
+  .done-card p{font-size:13.6px;color:var(--ink-dim);line-height:1.95;max-width:440px;margin:0 auto}
+  .done-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+
+  .overview{position:fixed;inset:0;z-index:200;background:rgba(239,228,203,.97);
+    backdrop-filter:blur(6px);padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+    overflow-y:auto;display:flex;flex-direction:column}
+  .overview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
+  .overview-head h3{font-size:14.5px;font-weight:700;color:var(--ink)}
+  .overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));
+    gap:9px;width:100%;max-width:680px;margin:0 auto}
+  .ov-cell{aspect-ratio:1;border-radius:7px;background:var(--paper-soft);border:1px solid var(--line);
+    color:var(--ink-dim);font-family:var(--serif);font-weight:700;font-size:13px;cursor:pointer;
+    transition:border-color .2s ease, color .2s ease, background .2s ease}
+  .ov-cell:hover{border-color:var(--ink);transform:none}
+  .ov-cell.filled{color:var(--teal);background:var(--teal-tint);border-color:var(--teal)}
+  .ov-cell.current{color:var(--paper-soft);background:var(--teal);border-color:var(--teal)}
+  .ov-legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:22px;
+    font-size:12px;color:var(--ink-dim)}
+  .ov-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+  .cipher-view{min-height:100vh;display:flex;flex-direction:column}
+  .cipher-main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:28px 20px 64px}
+
+  .cipher-head{text-align:center;margin-bottom:26px}
+  .c-seal{
+    width:40px;height:40px;margin:0 auto 12px;border-radius:50%;
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:16px;font-weight:700;color:#fdf3e2;
+    background:radial-gradient(circle at 34% 28%,#a8434a,#8a3a2c 60%,#6d2c22);
+    box-shadow:0 6px 16px rgba(138,58,44,.3), inset 0 1px 1px rgba(255,255,255,.28);
+  }
+  .cipher-head h1{font-size:clamp(23px,5.2vw,29px);font-weight:900;letter-spacing:.06em;line-height:1.35}
+  .cipher-head p{margin-top:10px;font-size:13px;color:var(--ink-dim);line-height:1.85}
+
+  .c-panel{
+    position:relative;margin-bottom:14px;padding:20px;
+    border:1px solid var(--line);border-radius:12px;
+    background:var(--paper-soft);
+  }
+  .c-panel.hero{
+    border-color:rgba(47,99,88,.3);
+    background:linear-gradient(180deg, rgba(47,99,88,.06), rgba(47,99,88,0)), var(--paper-soft);
+  }
+
+  .c-label{
+    display:flex;align-items:center;gap:8px;margin:0 0 10px;
+    font-size:12.5px;font-weight:700;color:var(--ink-dim);letter-spacing:.02em;
+  }
+  .c-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
+
+  .cipher-input{
+    display:block;width:100%;min-height:120px;resize:vertical;
+    border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;color:var(--ink);
+    background:rgba(255,255,255,.34);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:14px;line-height:28px;
+    outline:none;overflow:auto;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .cipher-input:hover{border-color:rgba(43,36,29,.34)}
+  .cipher-input:focus{
+    border-color:var(--teal);
+    background:rgba(255,255,255,.62);
+    box-shadow:0 0 0 3px var(--teal-tint);
+  }
+  .cipher-input::placeholder{color:var(--ink-faint)}
+
+  .c-btns{display:grid;grid-template-columns:1fr 1fr 1.3fr .85fr;gap:9px;margin-top:16px}
+  .c-btns .btn{padding:0 10px;min-height:44px;font-size:13.5px}
+
+  .c-box{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    word-break:break-all;white-space:pre-wrap;
+    padding:14px 16px;border:1px solid var(--line);border-radius:8px;
+    background:rgba(43,36,29,.045);color:var(--ink);
+    font-size:13px;line-height:1.9;
+  }
+
+  .c-best{
+    position:relative;text-align:center;word-break:break-all;
+    min-height:64px;padding:22px 18px;
+    font-family:var(--serif);font-size:27px;font-weight:700;
+    letter-spacing:.12em;line-height:1.55;color:var(--ink);
+    border:1px solid rgba(47,99,88,.34);border-radius:12px;
+    background:rgba(47,99,88,.07);
+  }
+  .c-best::after{
+    content:"印";position:absolute;top:8px;right:10px;
+    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(138,58,44,.4);color:rgba(138,58,44,.62);
+    font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:0;
+  }
+
+  .c-hint{margin:12px 0 0;font-size:11.5px;line-height:1.8;color:var(--ink-faint)}
+  .c-status{min-height:18px;margin:16px 0 0;text-align:center;font-size:12px;line-height:1.7;color:var(--ink-dim)}
+  .c-status.err{color:var(--red)}
+
+  .c-speak{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .c-speak .btn{min-height:40px;padding:9px 18px;font-size:13px}
+  .c-speak .btn.is-speaking{
+    border-color:var(--teal);color:var(--teal);background:var(--teal-tint);
+    box-shadow:inset 0 0 0 1px var(--teal);
+    animation:speakPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes speakPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(47,99,88,0)}
+    50%{box-shadow:0 0 0 5px rgba(47,99,88,.12)}
+  }
+  .c-speak-hint{font-size:11px;color:var(--ink-faint);line-height:1.6}
+
+  .c-copy-btn.copied{
+    background:var(--teal-tint);border-color:var(--teal);color:var(--teal);
+  }
+
+  .c-card{
+    margin-bottom:10px;padding:14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--paper);
+  }
+  .c-card:last-child{margin-bottom:0}
+  .c-card-head{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:8px;margin-bottom:11px;flex-wrap:wrap;
+  }
+  .c-py{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;font-weight:700;color:var(--gold)}
+  .c-state{font-size:11px;color:var(--ink-faint)}
+
+  .c-words{display:flex;flex-wrap:wrap;gap:7px}
+  .c-cand{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:35px;padding:6px 10px;font-size:15px;cursor:pointer;
+    border:1px solid var(--line);border-radius:7px;
+    color:var(--ink);background:transparent;
+    transition:background .16s, border-color .16s, color .16s, transform .16s;
+  }
+  .c-cand:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .c-cand.active{
+    background:var(--teal);border-color:var(--teal);
+    color:var(--paper-soft);font-weight:700;
+  }
+  .c-cand .cnt{font-size:9px;opacity:.62}
+  .c-cand.active .cnt{opacity:.85}
+
+  .c-empty{font-size:12px;color:var(--ink-faint)}
+
+  .reveal{opacity:0}
+  .reveal.in{
+    animation:revealIn .72s cubic-bezier(.22,.61,.36,1) both;
+    animation-delay:var(--rd,0ms);
+  }
+  @keyframes revealIn{
+    from{opacity:0;translate:0 18px}
+    to{opacity:1;translate:0 0}
+  }
+
+  .emblem .orbit{
+    transform-box:view-box;
+    transform-origin:50% 50%;
+    animation:orbitSpin 46s linear infinite;
+  }
+  @keyframes orbitSpin{
+    from{transform:rotate(-10deg)}
+    to{transform:rotate(350deg)}
+  }
+  .emblem .moon{animation:moonBob 7s ease-in-out infinite}
+  @keyframes moonBob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+  }
+
+  .tl.gold::before{--pc:143,106,30}
+  .tl.red::before{--pc:138,58,44}
+  .tl.gold::before,.tl.red::before{animation:dotPulse 2.9s ease-out infinite}
+  @keyframes dotPulse{
+    0%{box-shadow:0 0 0 0 rgba(var(--pc),.40)}
+    72%{box-shadow:0 0 0 10px rgba(var(--pc),0)}
+    100%{box-shadow:0 0 0 0 rgba(var(--pc),0)}
+  }
+
+  .card,.step,.cs-item{
+    transition:transform .35s cubic-bezier(.22,.61,.36,1),
+               box-shadow .35s ease,
+               border-color .35s ease;
+  }
+  .card:hover,.step:hover,.cs-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px -18px rgba(43,36,29,.55);
+    border-color:rgba(43,36,29,.30);
+  }
+  .rule{transition:background .3s ease, border-color .3s ease, transform .3s ease}
+  .rule:hover{transform:translateX(3px);background:var(--paper)}
+
+  .ov-cell{
+    animation:cellIn .32s cubic-bezier(.22,.61,.36,1) backwards;
+    animation-delay:calc(var(--i,0) * 9ms);
+  }
+  @keyframes cellIn{
+    from{opacity:0;transform:scale(.82)}
+    to{opacity:1;transform:none}
+  }
+
+  .c-panel:not([hidden]){
+    animation:panelIn .45s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes panelIn{
+    from{opacity:0;translate:0 10px}
+    to{opacity:1;translate:0 0}
+  }
+
+  .c-cand{
+    animation:candIn .28s cubic-bezier(.22,.61,.36,1) backwards;
+    animation-delay:calc(var(--i,0) * 10ms);
+  }
+  @keyframes candIn{
+    from{opacity:0;transform:translateY(6px) scale(.9)}
+    to{opacity:1;transform:none}
+  }
+
+  .done-icon{animation:popIn .55s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes popIn{
+    0%{transform:scale(.3);opacity:0}
+    62%{transform:scale(1.12);opacity:1}
+    100%{transform:scale(1);opacity:1}
+  }
+
+  @media (max-width:860px){
+    .tabs{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-visual{order:-1}
+    .emblem{width:min(220px,55vw)}
+    .hero{padding:40px 0 52px}
+    .cards-3,.steps{grid-template-columns:1fr}
+    .cards-2,.cs{grid-template-columns:1fr}
+    .section{padding:48px 0}
+    .panel{padding:26px 20px}
+    .fire{flex-direction:column;text-align:center}
+    .quiz-main{padding:20px 16px 52px}
+    .quiz-card{padding:22px 18px 20px}
+    .q-text{font-size:16.5px}
+    .cipher-main{padding:20px 16px 52px}
+    .c-btns{grid-template-columns:1fr 1fr;gap:8px}
+    .c-best{font-size:23px;letter-spacing:.1em;padding:20px 16px}
+    .card:hover,.step:hover,.cs-item:hover{transform:none;box-shadow:none}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 18px}
+    .nav-inner{padding:0 18px;gap:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+    .reveal.in{animation-delay:0ms !important}
+    .emblem .orbit,.emblem .moon,.tl.gold::before,.tl.red::before{animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="site" id="siteView">
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="2.3"/>
+          <circle cx="16" cy="16" r="3.8" fill="currentColor"/>
+          <ellipse cx="16" cy="16" rx="15" ry="5.6" transform="rotate(-28,16,16)"
+                   fill="none" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+        </svg>
+        大小地球队
+      </a>
+      <nav class="tabs">
+        <a href="#creed">理念</a>
+        <a href="#history">队史</a>
+        <a href="#members">队员</a>
+        <a href="#exam">考核</a>
+        <a href="#custom">习俗</a>
+        <a href="#balance">圆方</a>
+        <a href="#tool">密语</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" data-open-quiz>开始考核</button>
+    </div>
+  </header>
+
+  <div id="top">
+    <div class="wrap">
+      <div class="hero hero-grid">
+        <div class="hero-copy">
+          <span class="stamp-date"><i>Ⓔ</i>官方站点 · 建队 2015</span>
+          <h1 class="hero-title">大小地球队</h1>
+          <p class="hero-en">BIG &amp; SMALL EARTH TEAM</p>
+          <p class="hero-lead">
+            人物都能进，人加入需通过考核，较为简单；<br>
+            物品则需经受住<b>历史的考核</b>，较为难。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-open-quiz>开始入队考核</button>
+            <button class="btn btn-ghost" data-open-cipher>试试加密法</button>
+            <a class="btn btn-ghost" href="#creed">了解团队理念</a>
+          </div>
+          <dl class="ledger-mini">
+            <div><dt>创立</dt><dd>2015</dd></div>
+            <div><dt>数字时代</dt><dd>2018</dd></div>
+            <div><dt>鼎盛时期</dt><dd>2022 — 至今</dd></div>
+            <div><dt>新征程</dt><dd>2024</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="emblem" viewBox="0 0 300 300">
+            <ellipse class="orbit" cx="150" cy="150" rx="130" ry="55"
+                     transform="rotate(-10 150 150)"
+                     fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 7"/>
+            <circle cx="120" cy="168" r="84" fill="var(--teal-tint)" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M68 150c18-22 46-10 56 4 8 12-4 30-24 28-24-2-42-18-32-32Z" fill="var(--ink)" opacity=".08"/>
+            <path d="M148 210c10-8 28-4 32 8 3 10-8 18-20 15-10-3-18-14-12-23Z" fill="var(--ink)" opacity=".08"/>
+            <g class="moon">
+              <circle cx="214" cy="98" r="30" fill="var(--gold-tint)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="214" y="105" text-anchor="middle" class="emblem-label" font-size="17">小</text>
+            </g>
+            <text x="120" y="176" text-anchor="middle" class="emblem-label" font-size="30">大</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="creed">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>物品也有资格进入团队</h2>
+        <p class="sec-desc">
+          大小地球队不是一个只属于"人"的团队。我们相信，资格的来源不是有没有生命，
+          而是有没有被时间检验过、有没有进入共同记忆。
+        </p>
+      </div>
+
+      <div class="cards cards-2">
+        <div class="card">
+          <h3>人物 · 皆可入队</h3>
+          <p>人物类成员均可申请进入。人加入需通过入队考核，门槛相对较低——我们更看重你愿不愿意留下。</p>
+          <span class="tag tag-easy">【较简单】</span>
+        </div>
+        <div class="card">
+          <h3>物品 · 历史为证</h3>
+          <p>物品须经受住历史的考核，难度较高，因此物品队员数量很少——但它们确实存在，并且是正式的队员。</p>
+          <span class="tag tag-hard">【较难】</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>沿革时间轴</h2>
+        <p class="sec-desc">从创立到数字时代，从鼎盛时期到新征程，大小地球队的历史由一个个具体的事件构成。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl">
+          <div class="tl-year">2015</div>
+          <h3>正式创立</h3>
+          <p>大小地球队在这一年正式诞生。创建之初便存在事实上的入队考核，当时称为"入队仪式"，内容是用任意工具写下"大小地球队"五个字。</p>
+        </div>
+
+        <div class="tl">
+          <div class="tl-year">2018</div>
+          <h3>进入数字时代</h3>
+          <p>团队开始与数字世界接轨，活动形式与记录方式发生转变。</p>
+        </div>
+
+        <div class="tl gold">
+          <div class="tl-year">2022 <span class="tl-mark gold">〔鼎盛起点〕</span></div>
+          <h3>数字世界扩张 · 进入鼎盛时期</h3>
+          <p>在数字世界展开扩张，团队进入鼎盛时期，并延续至今。同年，队长在数字世界发布动画《八集动画》。</p>
+        </div>
+
+        <div class="tl">
+          <div class="tl-year">2024</div>
+          <h3>开启新征程</h3>
+          <p>大小地球队越来越丰富，更多队员加入。一名新队员看中了早已废弃的《八集动画》项目，决定将其重启。</p>
+        </div>
+
+        <div class="tl">
+          <div class="tl-year">2025</div>
+          <h3>"八集问题"诞生</h3>
+          <p>《八集动画》升级为入队考核的问题之一，与"撞破头系列"问题并列，成为现行考核的两大问题。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="members">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>队员构成</h2>
+        <p class="sec-desc">大小地球队的队员不只有人。非生命队员虽然数量很少，却同样拥有席位、称呼与规则。</p>
+      </div>
+
+      <div class="cards cards-3">
+        <div class="card">
+          <h3>人物队员</h3>
+          <p>团队的主体。加入需通过入队考核，流程明确、门槛较低。每位人物队员都需回答问题方可入队。</p>
+        </div>
+        <div class="card">
+          <h3>非生命队员</h3>
+          <p>如手机、房间玩具等。加入极少，须经受住历史的考核。它们不是道具，而是被承认的队员。</p>
+        </div>
+        <div class="card">
+          <h3>"房间"</h3>
+          <p>特殊空间队员，四大规则的承载者。它作为非生命队员，拥有自己的席位、称呼与规则。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exam">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>入队考核的三次演变</h2>
+        <p class="sec-desc">从形式认同，到资格检测，再到内容认同。考核名称与内容的每一次改变，都是团队对"什么是队员"的重新回答。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">一</span>
+          <h3>入队仪式</h3>
+          <p>创建之初的名称。考核内容：用任意工具写下"大小地球队"五个字。确认你是否愿意留下。</p>
+        </div>
+        <div class="step">
+          <span class="num">二</span>
+          <h3>入队面试</h3>
+          <p>名称改为入队面试。考核内容变为：检测是否拥有入队资格。确认你是否够格。</p>
+        </div>
+        <div class="step active">
+          <span class="num">三</span>
+          <h3>入队考核 · 现行</h3>
+          <p>现正式定名入队考核。内容改为回答问题，确认你能否进入团队的知识与梗体系。</p>
+        </div>
+      </div>
+
+      <div class="cards cards-2" style="margin-top:14px">
+        <div class="card">
+          <h3>撞破头系列问题</h3>
+          <p>来源于火柴人 Alan Becker 的 AVA 系列。作为现行考核的两大问题之一，长期用于入队考核。</p>
+        </div>
+        <div class="card">
+          <h3>八集问题</h3>
+          <p>来源于队长在 2022 年（刚进入鼎盛时期）于数字世界发布的《八集动画》。该项目一开始被废弃，所以只有八集。</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <h3 style="color:var(--gold)">《八集动画》的重启与升级</h3>
+        <p>
+          2024 年，进入新征程时代，更多队员加入。一名新队员看中了这个早已废弃的《八集动画》项目，决定将其重启。
+          因此在 2025 年，《八集动画》升级成为入队考核的问题之一，即今天的"八集问题"。
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" data-open-quiz>开始答卷 · 共 39 题</button>
+        <span class="cta-note">含撞破头系列 33 题 + 八集问题 6 题 · 可随时返回修改</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="custom">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>房间四大规则与过年烧火</h2>
+        <p class="sec-desc">大小地球队的习俗有很多，其中最著名的是房间四大规则，另有过年时烧火的习俗。</p>
+      </div>
+
+      <div class="rules">
+        <div class="rule"><span class="n">一</span><span class="t">房间人数大于等于两人时，必须关门并且开窗；只有一人时，可任意决定门窗开关。</span></div>
+        <div class="rule"><span class="n">二</span><span class="t">房间人数大于等于两人时，需定时派队员出去觅食；归来时必须对暗号才能进。</span></div>
+        <div class="rule"><span class="n">三</span><span class="t">觅食回来的食物大家一起分享，垃圾需统一处理。</span></div>
+        <div class="rule"><span class="n">四</span><span class="t">房间内学习必须趴着学。</span></div>
+      </div>
+
+      <div class="deprecated">
+        <span class="void-stamp">已废止</span>
+        <h4>已废除 · 第五规则 <s>原第 5 条</s></h4>
+        <p>房间在拥有四大规则之后，本该加入第五个规则：房间在下午 5:30 前不得开灯，5:30 后可开小灯，6:00 后可开大灯。</p>
+        <div class="reason">
+          由于四季更替的原因，固定钟点与实际光照不再匹配，这条规则存在不合理之处，于是被废除。
+          规则也会接受历史的考核——通不过，就退场。
+        </div>
+      </div>
+
+      <div class="fire">
+        <span class="fire-icon">🔥</span>
+        <div>
+          <h3>过年烧火</h3>
+          <p>大小地球队有过年时烧火的习俗。年度仪式把日常规则与节庆记忆连在一起，火光一亮，这一年就算正式翻篇。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="balance">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>既有圆，又有方</h2>
+        <p class="sec-desc">大小地球队既有圆又有方，有规矩也有通融。规则不是律令，而是契约。</p>
+      </div>
+
+      <div class="cs">
+        <div class="cs-item fang">
+          <span class="shape">◼</span>
+          <h3>方 · 规矩</h3>
+          <p>房间四大规则是团队的基本宪制。没有方，房间会散，队伍会失去形状。</p>
+        </div>
+        <div class="cs-item yuan">
+          <span class="shape">◯</span>
+          <h3>圆 · 通融</h3>
+          <p>房间四大规则在房间管理员同意下可以违背。例外不是偷偷破坏，而是公开协商。</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <h3 style="color:var(--teal)">程序化的通融，保护规则的生命力</h3>
+        <p>
+          第五规则死于四季，四大规则活于同意。规则不再是"写了就必须照做"，而是"默认遵守，例外需经同意"——
+          有人管理、有人同意、例外可讨论。四大规则能延续至今，靠的不是绝对执行，而是"原则不变、裁量可动"。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>大小地球加密法</h2>
+        <p class="sec-desc">把汉字拆成声母与韵母的坐标，写成只有队员读得懂的一行密文。也能反过来，从音节里把句子找回来。</p>
+      </div>
+
+      <div class="cards cards-3">
+        <div class="card">
+          <h3>加密</h3>
+          <p>中文转拼音，再按字母表映射为 Y / Z / Q 坐标，句与句之间用点分隔。同一段文字，永远得到同一串密文。</p>
+        </div>
+        <div class="card">
+          <h3>解密</h3>
+          <p>读回密文中的字母与声调，还原出带调拼音，是后续猜句的唯一线索。</p>
+        </div>
+        <div class="card">
+          <h3>搜字猜句</h3>
+          <p>逐音节检索同音字，按词频高低排成候选。点一个字，结果立刻改写——机器给建议，队员做决定。</p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" data-open-cipher>打开加密工具</button>
+        <span class="cta-note">纯浏览器本地运算 · 不会上传你的内容</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="2.3"/>
+        <circle cx="16" cy="16" r="3.8" fill="currentColor"/>
+        <ellipse cx="16" cy="16" rx="15" ry="5.6" transform="rotate(-28,16,16)"
+                 fill="none" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+      </svg>
+      <p class="f-meta">创立于 2015 · 官网版本 3.1</p>
+    </div>
+  </footer>
+</div>
+
+<div class="quiz-view" id="quizView" hidden>
+  <header class="quiz-top">
+    <button class="icon-btn" id="backBtn">← 返回官网</button>
+    <div class="q-title">入队考核 · 答卷</div>
+    <button class="icon-btn" id="overviewBtn">总览</button>
+  </header>
+
+  <main class="quiz-main">
+    <section class="quiz-card" id="quizCard">
+      <div class="quiz-meta">
+        <span class="pill" id="secTag">撞破头系列</span>
+        <span class="mono" id="progressText">01 / 39</span>
+      </div>
+      <div class="quiz-bar"><i id="barFill"></i></div>
+
+      <p class="q-text" id="question"></p>
+
+      <textarea id="answer" placeholder="在这里写下你的回答……"></textarea>
+
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="prevBtn">上一题</button>
+        <button class="btn btn-primary" id="nextBtn">下一题</button>
+      </div>
+      <p class="quiz-hint">Ctrl / ⌘ + Enter 进入下一题 · 答案会自动保存在本机</p>
+    </section>
+
+    <section class="done-card" id="doneCard" hidden>
+      <div class="done-icon">✓</div>
+      <h2>答卷已提交</h2>
+      <p id="doneInfo">TXT 文件已开始下载，请到手机的"下载"文件夹中查看。</p>
+      <div class="done-actions">
+        <button class="btn btn-ghost" id="saveAgainBtn">再次下载</button>
+        <button class="btn btn-ghost" id="backHomeBtn">返回官网</button>
+        <button class="btn btn-primary" id="restartBtn">重新填写</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="cipher-view" id="cipherView" hidden>
+  <header class="quiz-top">
+    <button class="icon-btn" id="cipherBackBtn" type="button">← 返回官网</button>
+    <div class="q-title">大小地球加密法</div>
+    <button class="icon-btn" id="cipherTopClear" type="button">清空</button>
+  </header>
+
+  <main class="cipher-main">
+    <div class="cipher-head">
+      <span class="c-seal">密</span>
+      <h1>大小地球加密法</h1>
+      <p>让文字隐去原貌，再从音节中寻找它的线索</p>
+    </div>
+
+    <div class="c-panel hero">
+      <p class="c-label">输入内容</p>
+      <textarea class="cipher-input" id="cInput" placeholder="输入中文，或粘贴密文后点解密…"></textarea>
+      <div class="c-btns">
+        <button class="btn btn-primary" id="cBtnEnc" type="button">加密</button>
+        <button class="btn btn-ghost" id="cBtnDec" type="button">解密</button>
+        <button class="btn btn-gold" id="cBtnGuess" type="button">搜字猜句</button>
+        <button class="btn btn-ghost" id="cBtnClr" type="button">清空</button>
+      </div>
+    </div>
+
+    <div class="c-panel" id="cPanelEnc" hidden>
+      <p class="c-label">加密结果 · CIPHER</p>
+      <div class="c-box" id="cEncOut"></div>
+      <div class="c-speak">
+        <button class="btn btn-primary btn-sm c-copy-btn" id="cBtnCopy" type="button">📋 一键复制</button>
+        <span class="c-speak-hint">复制后可直接粘贴发送</span>
+      </div>
+    </div>
+
+    <div class="c-panel" id="cPanelDec" hidden>
+      <p class="c-label">拼音解析 · PINYIN</p>
+      <div class="c-box" id="cPyOut"></div>
+    </div>
+
+    <div class="c-panel" id="cPanelBest" hidden>
+      <p class="c-label">最可能的还原结果</p>
+      <div class="c-best" id="cBestOut"></div>
+      <p class="c-hint" id="cBestMeta"></p>
+      <div class="c-speak">
+        <button class="btn btn-primary btn-sm" id="cBtnSpeakBest" type="button">🔊 朗读还原句子</button>
+        <span class="c-speak-hint">点击可朗读 / 再点停止</span>
+      </div>
+    </div>
+
+    <div class="c-panel" id="cPanelCards" hidden>
+      <p class="c-label">候选汉字 · 点击任意字即可修正结果</p>
+      <div id="cCards"></div>
+    </div>
+
+    <p class="c-status" id="cStatus" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<div class="overview" id="overviewPanel" hidden>
+  <div class="overview-head">
+    <h3>题目总览</h3>
+    <button class="icon-btn" id="overviewClose">关闭</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+  <div class="ov-legend">
+    <span><i style="background:var(--teal-tint);border:1px solid var(--teal)"></i>已作答</span>
+    <span><i style="background:var(--paper-soft);border:1px solid var(--line)"></i>未作答</span>
+    <span><i style="background:var(--teal)"></i>当前题</span>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3/dist/index.js"></script>
+
+<script>
+/* ==========================================================
+   I. 官网 + 路由 + 问卷
+========================================================== */
+(function () {
+  'use strict';
+
+  var REDUCE_MOTION = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var QUESTIONS = [
+    { sec: '撞破头系列', text: '如果有一个脑袋是空心的人用头撞破你房间的墙，你会生气吗？' },
+    { sec: '撞破头系列', text: '如果他说想和你交朋友，你会同意吗？' },
+    { sec: '撞破头系列', text: '如果你和他打架，你觉得你打得赢吗？' },
+    { sec: '撞破头系列', text: '（父亲视角）如果你的大儿子离家出走后，你会考虑要一个二儿子吗？' },
+    { sec: '撞破头系列', text: '如果二儿子不听话，你会让老三教育老二吗？' },
+    { sec: '撞破头系列', text: '如果老二老三合作一起用拳头把你家地板打烂，你会生气吗？' },
+    { sec: '撞破头系列', text: '老二老三也离家出走后，你还会选择要一个老四吗？' },
+    { sec: '撞破头系列', text: '如果老四交了四个狐朋狗友，你会把他的朋友们杀死吗？' },
+    { sec: '撞破头系列', text: '老四生气后，你会复活他的朋友吗？' },
+    { sec: '撞破头系列', text: '有一天老四和你和他的四个朋友们一起在家里玩耍时，地面突然炸开，你会觉得是谁来了？' },
+    { sec: '撞破头系列', text: '发现是老二回来了，你觉得他友善吗？' },
+    { sec: '撞破头系列', text: '发现家里进了一个超级大的蜘蛛，老二是回来帮你解决掉蜘蛛的，你对老二的看法会有所改变吗？' },
+    { sec: '撞破头系列', text: '发现蜘蛛是老三造的，你会杀了老三吗？' },
+    { sec: '撞破头系列', text: '老三被解决掉后，有一天老二又回来找老四帮忙，你同意吗？' },
+    { sec: '撞破头系列', text: '在你等待老二、老四和他的朋友们回家的时候，接到了求救短信，你会同意吗？' },
+    { sec: '撞破头系列', text: '同意后发现是老大的骗局，老大把你打得鼻青脸肿，你觉得你会死吗？' },
+    { sec: '撞破头系列', text: '过了一个月你又收到短信，你还会同意吗？' },
+    { sec: '撞破头系列', text: '发现这次真的是老二他们，你高兴吗？' },
+    { sec: '撞破头系列', text: '通过电话你得知老三当年并没有死透，你惊讶吗？' },
+    { sec: '撞破头系列', text: '发现外面的世界已经被你的四个孩子破坏得不成样子后，你忏悔生了他们四个吗？' },
+    { sec: '撞破头系列', text: '（开始老大视角）你的父亲不停折磨你，你会离家出走吗？' },
+    { sec: '撞破头系列', text: '离家出走后你认识了一个女孩带你走出阴影，你高兴吗？' },
+    { sec: '撞破头系列', text: '女孩带你创建一家公司进入世界前10强，你庆幸遇到她吗？' },
+    { sec: '撞破头系列', text: '女孩被杀死了，你生气吗？' },
+    { sec: '撞破头系列', text: '凶手是你的弟弟老二，你还会生气吗？' },
+    { sec: '撞破头系列', text: '当你得知父亲和弟弟相处时并没有折磨他，你愤怒吗？' },
+    { sec: '撞破头系列', text: '你通过公司的力量成功抓住弟弟，你会折磨他吗？' },
+    { sec: '撞破头系列', text: '你通过弟弟的记忆找到父亲现在居住的地方，你会设计陷阱去杀了父亲吗？' },
+    { sec: '撞破头系列', text: '你发现你还有一个老三弟弟，并且他没有死，还愿意帮你复活爱人，你相信吗？' },
+    { sec: '撞破头系列', text: '老三的方法是榨取老四身体里的能量，你会为了爱人抛弃伦理道德吗？' },
+    { sec: '撞破头系列', text: '发现复活出来的爱人是一个傀儡，你愤怒吗？' },
+    { sec: '撞破头系列', text: '发现爱人的记忆里杀害她的凶手其实是老三，老二是被冤枉的，你愤怒吗？' },
+    { sec: '撞破头系列', text: '老三把你也变成他的傀儡，你绝望吗？' },
+
+    { sec: '八集问题', text: '你在海边看见有人想跳进海里自杀，你会阻止吗？' },
+    { sec: '八集问题', text: '那个人还是跳进海里自杀了，可是警察眼神不好把你抓了，你愤怒吗？' },
+    { sec: '八集问题', text: '法院上法官居然派你和警察、军队还有法官自己一起跳进水里救人，你觉得这个世界疯了吗？' },
+    { sec: '八集问题', text: '你的朋友跳进海里自杀，你会和旁边的军队一起跳下去救人吗？' },
+    { sec: '八集问题', text: '你是军队里的一员，有一个热心市民一起跳下来救人，你同意他参与救援吗？' },
+    { sec: '八集问题', text: '全市的人都跳下来救援，你同意所有人一起参与救援吗？' }
+  ];
+
+  var TOTAL = QUESTIONS.length;
+  var STORAGE_KEY = 'dxdq_quiz_draft_v1';
+
+  var idx = 0;
+  var answers = new Array(TOTAL).fill('');
+
+  var siteView   = document.getElementById('siteView');
+  var quizView   = document.getElementById('quizView');
+  var cipherView = document.getElementById('cipherView');
+
+  var quizCard   = document.getElementById('quizCard');
+  var doneCard   = document.getElementById('doneCard');
+  var secTag     = document.getElementById('secTag');
+  var progressText = document.getElementById('progressText');
+  var barFill    = document.getElementById('barFill');
+  var questionEl = document.getElementById('question');
+  var answerEl   = document.getElementById('answer');
+  var prevBtn    = document.getElementById('prevBtn');
+  var nextBtn    = document.getElementById('nextBtn');
+  var doneInfo   = document.getElementById('doneInfo');
+  var saveAgainBtn = document.getElementById('saveAgainBtn');
+  var restartBtn = document.getElementById('restartBtn');
+  var backBtn    = document.getElementById('backBtn');
+  var backHomeBtn = document.getElementById('backHomeBtn');
+  var overviewBtn = document.getElementById('overviewBtn');
+  var overviewPanel = document.getElementById('overviewPanel');
+  var overviewGrid = document.getElementById('overviewGrid');
+  var overviewClose = document.getElementById('overviewClose');
+
+  var saveTimer = null;
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d) return;
+      if (Array.isArray(d.answers)) {
+        for (var i = 0; i < TOTAL; i++) {
+          answers[i] = typeof d.answers[i] === 'string' ? d.answers[i] : '';
+        }
+      }
+      if (typeof d.idx === 'number' && d.idx >= 0 && d.idx < TOTAL) idx = d.idx;
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function saveDraft() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: answers, idx: idx }));
+      } catch (e) { /* 忽略 */ }
+    }, 350);
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* 忽略 */ }
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function autoGrow() {
+    answerEl.style.height = 'auto';
+    answerEl.style.height = Math.max(170, answerEl.scrollHeight) + 'px';
+  }
+
+  function animateQuestion() {
+    if (REDUCE_MOTION || typeof questionEl.animate !== 'function') return;
+    questionEl.animate(
+      [
+        { opacity: 0, transform: 'translateY(10px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ],
+      { duration: 380, easing: 'cubic-bezier(.22,.61,.36,1)' }
+    );
+  }
+
+  function render() {
+    var q = QUESTIONS[idx];
+
+    secTag.textContent = q.sec;
+    secTag.className = 'pill' + (q.sec === '八集问题' ? ' gold' : '');
+
+    progressText.textContent = pad2(idx + 1) + ' / ' + TOTAL;
+    barFill.style.width = ((idx + 1) / TOTAL * 100).toFixed(2) + '%';
+
+    questionEl.textContent = q.text;
+    answerEl.value = answers[idx] || '';
+
+    prevBtn.disabled = (idx === 0);
+    nextBtn.textContent = (idx === TOTAL - 1) ? '提交答卷' : '下一题';
+
+    autoGrow();
+    animateQuestion();
+    saveDraft();
+  }
+
+  answerEl.addEventListener('input', function () {
+    answers[idx] = answerEl.value;
+    autoGrow();
+    saveDraft();
+  });
+
+  prevBtn.addEventListener('click', function () {
+    answers[idx] = answerEl.value;
+    if (idx > 0) { idx--; render(); }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    answers[idx] = answerEl.value;
+
+    if (idx < TOTAL - 1) {
+      idx++;
+      render();
+      window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+    } else {
+      submit();
+    }
+  });
+
+  answerEl.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      nextBtn.click();
+    }
+  });
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    for (var i = 0; i < TOTAL; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ov-cell'
+        + (i === idx ? ' current' : '')
+        + ((answers[i] || '').trim() ? ' filled' : '');
+      b.textContent = i + 1;
+      b.dataset.k = i;
+      b.style.setProperty('--i', i);
+      overviewGrid.appendChild(b);
+    }
+  }
+
+  overviewGrid.addEventListener('click', function (e) {
+    var cell = e.target.closest('.ov-cell');
+    if (!cell) return;
+    answers[idx] = answerEl.value;
+    idx = Number(cell.dataset.k);
+    closeOverview();
+    render();
+    window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  });
+
+  function openOverview() {
+    answers[idx] = answerEl.value;
+    buildOverview();
+    overviewPanel.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOverview() {
+    overviewPanel.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  overviewBtn.addEventListener('click', openOverview);
+  overviewClose.addEventListener('click', closeOverview);
+  overviewPanel.addEventListener('click', function (e) {
+    if (e.target === overviewPanel) closeOverview();
+  });
+
+  function buildContent() {
+    var now = new Date();
+    var dateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate())
+      + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+    var out = '';
+    out += '========================================\n';
+    out += '        大 小 地 球 队 · 入 队 考 核 答 卷\n';
+    out += '========================================\n';
+    out += '提交时间：' + dateStr + '\n';
+    out += '题目总数：' + TOTAL + ' 题\n';
+    out += '（撞破头系列 1—33，八集问题 34—39）\n\n';
+
+    var currentSec = '';
+    for (var i = 0; i < TOTAL; i++) {
+      var q = QUESTIONS[i];
+      if (q.sec !== currentSec) {
+        currentSec = q.sec;
+        out += '\n---------- ' + currentSec + ' ----------\n\n';
+      }
+      out += '第 ' + (i + 1) + ' 题：' + q.text + '\n';
+      var a = (answers[i] || '').trim();
+      out += '答：' + (a ? a : '（未填写）') + '\n\n';
+    }
+
+    out += '========================================\n';
+    out += '以上为答卷全文。\n';
+    return out;
+  }
+
+  function buildFileName() {
+    var now = new Date();
+    return '大小地球队_入队考核答卷_'
+      + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate())
+      + '_' + pad2(now.getHours()) + pad2(now.getMinutes()) + '.txt';
+  }
+
+  function downloadTxt() {
+    var content = buildContent();
+    var filename = buildFileName();
+
+    var blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    return filename;
+  }
+
+  function submit() {
+    var blanks = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      if (!(answers[i] || '').trim()) blanks++;
+    }
+    if (blanks > 0 && !confirm('还有 ' + blanks + ' 题未作答，确定要提交吗？')) return;
+
+    var filename;
+    try {
+      filename = downloadTxt();
+    } catch (e) {
+      doneInfo.textContent = '下载失败：' + (e && e.message ? e.message : '未知错误')
+        + '。请尝试换一个浏览器打开本页面。';
+      quizCard.hidden = true;
+      doneCard.hidden = false;
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
+    quizCard.hidden = true;
+    doneCard.hidden = false;
+    window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+
+    doneInfo.textContent =
+      'TXT 文件已开始下载：' + filename +
+      '。请打开手机的"文件管理"或"下载"文件夹查看；如果浏览器提示"已阻止下载"，请允许本次下载。';
+  }
+
+  saveAgainBtn.addEventListener('click', function () {
+    try {
+      var filename = downloadTxt();
+      doneInfo.textContent = '已再次下载：' + filename + '。请到"文件管理"或"下载"文件夹中查看。';
+    } catch (e) {
+      doneInfo.textContent = '再次下载失败，请换一个浏览器重试。';
+    }
+  });
+
+  restartBtn.addEventListener('click', function () {
+    if (!confirm('确定要清空所有答案并重新填写吗？')) return;
+    answers = new Array(TOTAL).fill('');
+    idx = 0;
+    clearDraft();
+    doneCard.hidden = true;
+    quizCard.hidden = false;
+    render();
+    window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  });
+
+  var savedScrollY = 0;
+  var quizOpen = false;
+
+  function openQuiz() {
+    savedScrollY = window.scrollY || 0;
+    if (location.hash === '#/quiz') { route(); return; }
+    location.hash = '#/quiz';
+  }
+
+  function openCipher() {
+    savedScrollY = window.scrollY || 0;
+    if (location.hash === '#/cipher') { route(); return; }
+    location.hash = '#/cipher';
+  }
+
+  function closeView() {
+    try {
+      history.pushState('', document.title, location.pathname + location.search);
+    } catch (e) {
+      location.hash = '';
+    }
+    route();
+    window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+  }
+
+  function route() {
+    var hash = location.hash;
+    var isQuiz = (hash === '#/quiz');
+    var isCipher = (hash === '#/cipher');
+    var isSub = isQuiz || isCipher;
+
+    siteView.hidden = isSub;
+    quizView.hidden = !isQuiz;
+    cipherView.hidden = !isCipher;
+    document.body.classList.toggle('is-quiz', isSub);
+
+    if (isQuiz) {
+      if (!quizOpen) {
+        loadDraft();
+        doneCard.hidden = true;
+        quizCard.hidden = false;
+      }
+      quizOpen = true;
+      render();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      quizOpen = false;
+      overviewPanel.hidden = true;
+      document.body.style.overflow = '';
+      if (isCipher) window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }
+
+  document.querySelectorAll('[data-open-quiz]').forEach(function (btn) {
+    btn.addEventListener('click', openQuiz);
+  });
+  document.querySelectorAll('[data-open-cipher]').forEach(function (btn) {
+    btn.addEventListener('click', openCipher);
+  });
+
+  backBtn.addEventListener('click', closeView);
+  backHomeBtn.addEventListener('click', closeView);
+  document.getElementById('cipherBackBtn').addEventListener('click', closeView);
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+
+  (function navHighlight() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
+    var sections = [];
+
+    links.forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (!/^#[A-Za-z][\w-]*$/.test(h)) return;
+      var el = document.querySelector(h);
+      if (el) sections.push({ id: el.id, link: a, el: el });
+    });
+
+    function update() {
+      if (siteView.hidden) return;
+      var pos = window.scrollY + 110;
+      var current = '';
+      sections.forEach(function (s) {
+        if (s.el.offsetTop <= pos) current = s.id;
+      });
+      sections.forEach(function (s) {
+        s.link.classList.toggle('active', s.id === current);
+      });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  (function navShadow() {
+    var navEl = document.querySelector('.nav');
+    if (!navEl) return;
+    function onScroll() {
+      navEl.classList.toggle('scrolled', window.scrollY > 6);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  (function revealOnScroll() {
+    var root = document.getElementById('siteView');
+    if (!root) return;
+
+    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row';
+    var els = Array.prototype.slice.call(root.querySelectorAll(sel));
+    if (!els.length) return;
+
+    var groups = [];
+    els.forEach(function (el) {
+      var g = null;
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i].host === el.parentNode) { g = groups[i]; break; }
+      }
+      if (!g) { g = { host: el.parentNode, items: [] }; groups.push(g); }
+      g.items.push(el);
+    });
+
+    els.forEach(function (el) { el.classList.add('reveal'); });
+    groups.forEach(function (g) {
+      g.items.forEach(function (el, i) {
+        el.style.setProperty('--rd', Math.min(i * 70, 420) + 'ms');
+      });
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  route();
+})();
+</script>
+
+<script>
+/* ==========================================================
+   II. 大小地球加密法
+========================================================== */
+(function () {
+  'use strict';
+
+  var LETTERS = {
+    a:['Y','0'],b:['Y','1'],c:['Y','2'],d:['Y','3'],e:['Y','4'],f:['Y','5'],g:['Y','6'],h:['Y','7'],
+    i:['Z','0'],j:['Z','1'],k:['Z','2'],l:['Z','3'],m:['Z','4'],n:['Z','5'],o:['Z','6'],p:['Z','7'],
+    q:['Z','8'],r:['Z','9'],s:['Z','Q5'],t:['Z','Q6'],u:['Z','Q7'],v:['Z','Q8'],w:['Z','Q2'],x:['Z','Q3'],
+    y:['Y','Y'],z:['Z','Z']
+  };
+  var REV = {};
+  Object.keys(LETTERS).forEach(function(k){ REV[LETTERS[k][0]+'|'+LETTERS[k][1]]=k; });
+  var VOWEL = 'aeiouv';
+
+  function tonePos(s){
+    var p=s.indexOf('a'); if(p>=0)return p;
+    p=s.indexOf('o'); if(p>=0)return p;
+    p=s.indexOf('e'); if(p>=0)return p;
+    var last=-1; for(var i=0;i<s.length;i++) if(VOWEL.indexOf(s[i])>=0) last=i;
+    return last;
+  }
+
+  function hanziToPinyin(ch){
+    if(!window.pinyinPro||!window.pinyinPro.pinyin) return null;
+    try{
+      var arr=window.pinyinPro.pinyin(ch,{toneType:'num',type:'array'});
+      if(!arr||!arr.length) return null;
+      return String(arr[0]).replace(/[üǖǘǚǜ]/g,'v');
+    }catch(e){ return null; }
+  }
+
+  function charPinyin(ch){
+    if(!window.pinyinPro||!window.pinyinPro.pinyin) return null;
+    try{
+      return window.pinyinPro.pinyin(ch,{toneType:'num'}).replace(/[üǖǘǚǜ]/g,'v');
+    }catch(e){ return null; }
+  }
+
+  function encryptSyllable(raw){
+    var s=raw.toLowerCase().replace(/[üǖǘǚǜ]/g,'v').trim();
+    var tone=null;
+    var m=s.match(/^([a-z]+)([0-5])?$/);
+    if(!m) return null;
+    s=m[1];
+    if(m[2]){
+      var d=m[2];
+      if(d==='1') tone='1'; else if(d==='2') tone='2';
+      else if(d==='3') tone='3'; else if(d==='4') tone='0';
+    }
+    var tp=(tone!==null)?tonePos(s):-1;
+    var out='', firstRegion='';
+    for(var i=0;i<s.length;i++){
+      var code=LETTERS[s[i]]; if(!code) return null;
+      var region=code[0], num=code[1];
+      if(i===0){ out+=region+num; firstRegion=region; }
+      else if(region===firstRegion) out+=num;
+      else if(num.charAt(0)==='Q'&&firstRegion==='Y') out+=num;
+      else out+=region+num;
+      if(i===tp) out+='X'+tone;
+    }
+    return out;
+  }
+
+  function encryptText(text){
+    var out=[];
+    for(var i=0;i<text.length;i++){
+      var ch=text[i];
+      if(/[\u4e00-\u9fa5]/.test(ch)){
+        var py=hanziToPinyin(ch);
+        if(!py){ out.push('?'); continue; }
+        out.push(encryptSyllable(py)||'?');
+      }
+    }
+    return out.join('.');
+  }
+
+  function decryptSegment(seg){
+    seg=seg.trim(); if(!seg) return '';
+    var firstRegion=seg.charAt(0);
+    if(firstRegion!=='Y'&&firstRegion!=='Z') return '?';
+    var i=1;
+    function readNum(){
+      if(i>=seg.length) return null;
+      var c=seg.charAt(i);
+      if(c==='Q'){ var n=seg.substr(i,2); if(!/^Q[0-9]$/.test(n)) return null; i+=2; return n; }
+      if(c==='Y'||c==='Z'){ i++; return c; }
+      if(/[0-9]/.test(c)){ i++; return c; }
+      return null;
+    }
+    var letters=[], num=readNum();
+    if(num===null) return '?';
+    var ch=REV[firstRegion+'|'+num];
+    if(!ch) return '?';
+    letters.push({ch:ch,tone:null});
+
+    while(i<seg.length){
+      var c=seg.charAt(i);
+      if(c==='X'){
+        var t=seg.charAt(i+1);
+        if(!/[0-3]/.test(t)) return '?';
+        if(letters.length) letters[letters.length-1].tone=t;
+        i+=2; continue;
+      }
+      var region,n2;
+      if(c==='Y'||c==='Z'){ region=c; i++; n2=readNum(); }
+      else if(c==='Q'){ region='Z'; n2=seg.substr(i,2); if(!/^Q[0-9]$/.test(n2)) return '?'; i+=2; }
+      else if(/[0-9]/.test(c)){ region=firstRegion; n2=c; i++; }
+      else return '?';
+      if(n2===null) return '?';
+      var letter=REV[region+'|'+n2];
+      if(!letter) return '?';
+      letters.push({ch:letter,tone:null});
+    }
+
+    var syl='', tone=null;
+    for(var j=0;j<letters.length;j++){
+      syl+=letters[j].ch;
+      if(letters[j].tone!==null) tone=letters[j].tone;
+    }
+    if(tone!==null) syl+=(tone==='0'?'4':tone);
+    return syl;
+  }
+
+  /* ==========================================================
+     百度联想搜索（JSONP）
+  ========================================================== */
+  var jsonpSeq = 0;
+
+  function baiduSuggest(kw, timeoutMs) {
+    return new Promise(function (resolve) {
+      timeoutMs = timeoutMs || 3000;
+      var cbName = 'bd_' + (++jsonpSeq) + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      var script = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () { finish([]); }, timeoutMs);
+
+      function finish(list) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { script.remove(); } catch (e) {}
+        try { window[cbName] = undefined; } catch (e) {}
+        resolve(list);
+      }
+
+      window[cbName] = function (data) {
+        finish(data && data.s ? data.s : []);
+      };
+      script.onerror = function () { finish([]); };
+      script.src = 'https://suggestion.baidu.com/su?wd='
+        + encodeURIComponent(kw)
+        + '&cb=' + cbName
+        + '&t=' + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  /* 从联想列表中逐字提取目标拼音的汉字 */
+  function collectFromList(list, targetPy, charCount, charOrder, charSet) {
+    if (!list || !list.length) return;
+    for (var wi = 0; wi < list.length; wi++) {
+      var w = list[wi];
+      if (!w || typeof w !== 'string') continue;
+      var weight = Math.max(1, list.length - wi);
+      for (var k = 0; k < w.length; k++) {
+        var ch = w[k];
+        if (!/[\u4e00-\u9fa5]/.test(ch)) continue;
+        var cp = charPinyin(ch);
+        if (cp === targetPy) {
+          if (!charSet.has(ch)) {
+            charSet.add(ch);
+            charOrder.push(ch);
+          }
+          charCount[ch] = (charCount[ch] || 0) + weight;
+        }
+      }
+    }
+  }
+
+  /* 单一引擎但多查询变体：分三批查，提高候选字覆盖率 */
+  async function searchSyllable(py) {
+    var base = py.replace(/[0-5]$/, '');
+
+    var charCount = {};
+    var charOrder = [];
+    var charSet = new Set();
+
+    /* 第一批：核心查询（并发） */
+    var coreQueries = [
+      base,
+      base + '字',
+      base + ' 是什么字'
+    ];
+    var results1 = await Promise.all(coreQueries.map(function (q) {
+      return baiduSuggest(q, 3000);
+    }));
+    results1.forEach(function (list) {
+      collectFromList(list, py, charCount, charOrder, charSet);
+    });
+
+    /* 第二批：扩展查询（结果太少才发） */
+    if (charOrder.length < 8) {
+      var extraQueries = [
+        base + ' 拼音',
+        base + ' 汉字',
+        base + ' 读音',
+        base + ' 组词'
+      ];
+      var results2 = await Promise.all(extraQueries.map(function (q) {
+        return baiduSuggest(q, 3000);
+      }));
+      results2.forEach(function (list) {
+        collectFromList(list, py, charCount, charOrder, charSet);
+      });
+    }
+
+    /* 第三批：补充查询（仍然太少才发） */
+    if (charOrder.length < 5) {
+      var results3 = await Promise.all([
+        baiduSuggest(base + ' 读什么', 3000),
+        baiduSuggest(base + ' 怎么读', 3000),
+        baiduSuggest(base + ' 同音字', 3000)
+      ]);
+      results3.forEach(function (list) {
+        collectFromList(list, py, charCount, charOrder, charSet);
+      });
+    }
+
+    /* 第四批：韵母兜底（极少见的情况） */
+    if (charOrder.length < 3 && base.length > 2) {
+      var tail = base.slice(-2);
+      var results4 = await Promise.all([
+        baiduSuggest(tail, 3000),
+        baiduSuggest(tail + ' 字', 3000)
+      ]);
+      results4.forEach(function (list) {
+        collectFromList(list, py, charCount, charOrder, charSet);
+      });
+    }
+
+    var orderMap = {};
+    charOrder.forEach(function (ch, i) { orderMap[ch] = i; });
+
+    var candidates = charOrder.slice().sort(function (a, b) {
+      var d = (charCount[b] || 0) - (charCount[a] || 0);
+      if (d !== 0) return d;
+      return orderMap[a] - orderMap[b];
+    });
+
+    return { charCount: charCount, candidates: candidates };
+  }
+
+  /* ==========================================================
+     UI
+  ========================================================== */
+  var inputEl    = document.getElementById('cInput');
+  var statusEl   = document.getElementById('cStatus');
+  var panelEnc   = document.getElementById('cPanelEnc');
+  var encOut     = document.getElementById('cEncOut');
+  var panelDec   = document.getElementById('cPanelDec');
+  var pyOut      = document.getElementById('cPyOut');
+  var panelBest  = document.getElementById('cPanelBest');
+  var bestOut    = document.getElementById('cBestOut');
+  var bestMeta   = document.getElementById('cBestMeta');
+  var panelCards = document.getElementById('cPanelCards');
+  var cardsEl    = document.getElementById('cCards');
+  var btnGuess   = document.getElementById('cBtnGuess');
+  var btnSpeakBest = document.getElementById('cBtnSpeakBest');
+  var btnCopy    = document.getElementById('cBtnCopy');
+
+  function setStatus(t, err) {
+    statusEl.textContent = t || '';
+    statusEl.className = 'c-status' + (err ? ' err' : '');
+  }
+  function hideAll() {
+    [panelEnc, panelDec, panelBest, panelCards].forEach(function (p) { p.hidden = true; });
+  }
+  function parseCipher(v) {
+    var clean = v.replace(/[\s\r\n]+/g, '');
+    var segs = clean.split('.').filter(Boolean);
+    if (!segs.length) return null;
+    return segs.map(function (seg) {
+      return { py: decryptSegment(seg), raw: seg };
+    });
+  }
+
+  var currentSyllables = null;
+  var busy = false;
+
+  /* ==========================================================
+     语音朗读
+  ========================================================== */
+  var synth = null;
+  try {
+    if (window.speechSynthesis) synth = window.speechSynthesis;
+  } catch (e) { synth = null; }
+
+  var allVoices = [];
+  var speakSeq = 0;
+  var speakingBtn = null;
+
+  function loadVoices() {
+    if (!synth) return;
+    try {
+      var v = synth.getVoices();
+      if (v && v.length) allVoices = v;
+    } catch (e) {}
+  }
+
+  if (synth) {
+    loadVoices();
+    try {
+      synth.addEventListener('voiceschanged', loadVoices);
+    } catch (e) {
+      synth.onvoiceschanged = loadVoices;
+    }
+  }
+
+  function pickZhVoice() {
+    if (!allVoices.length) loadVoices();
+    var i, v;
+    for (i = 0; i < allVoices.length; i++) {
+      v = allVoices[i];
+      if (/^zh[-_]?CN/i.test(v.lang || '')) return v;
+    }
+    for (i = 0; i < allVoices.length; i++) {
+      v = allVoices[i];
+      if (/^zh/i.test(v.lang || '')) return v;
+    }
+    for (i = 0; i < allVoices.length; i++) {
+      v = allVoices[i];
+      if (/chinese|中文|普通话|國語|国语/i.test(v.name || '')) return v;
+    }
+    return null;
+  }
+
+  function resetSpeakBtn(btn) {
+    if (!btn) return;
+    btn.classList.remove('is-speaking');
+    if (btn.dataset.origLabel) btn.textContent = btn.dataset.origLabel;
+  }
+
+  function stopSpeak() {
+    speakSeq++;
+    if (speakingBtn) {
+      resetSpeakBtn(speakingBtn);
+      speakingBtn = null;
+    }
+    if (!synth) return;
+    try { synth.cancel(); } catch (e) {}
+  }
+
+  function speakText(text, btn) {
+    if (!text || !String(text).trim()) {
+      setStatus('没有可朗读的内容', true);
+      return;
+    }
+
+    if (btn && btn.classList.contains('is-speaking')) {
+      stopSpeak();
+      setStatus('已停止朗读');
+      return;
+    }
+
+    if (!synth) {
+      setStatus('当前浏览器不支持语音朗读，请换用 Chrome / Edge / Safari 打开', true);
+      return;
+    }
+
+    text = String(text).replace(/\s+/g, ' ').trim();
+
+    stopSpeak();
+    var seq = speakSeq;
+
+    if (btn) {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      btn.classList.add('is-speaking');
+      btn.textContent = '■ 停止朗读';
+      speakingBtn = btn;
+    }
+
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.9;
+    u.pitch = 1;
+    u.volume = 1;
+
+    var voice = pickZhVoice();
+    if (voice) u.voice = voice;
+
+    u.onend = function () {
+      if (seq !== speakSeq) return;
+      if (speakingBtn) {
+        resetSpeakBtn(speakingBtn);
+        speakingBtn = null;
+      }
+      setStatus('朗读结束');
+    };
+    u.onerror = function (e) {
+      if (seq !== speakSeq) return;
+      if (speakingBtn) {
+        resetSpeakBtn(speakingBtn);
+        speakingBtn = null;
+      }
+      var msg = (e && e.error) || '';
+      if (/cancel|interrupt/i.test(msg)) return;
+      setStatus('朗读失败：' + (msg || '浏览器未提供可用的中文语音'), true);
+    };
+
+    try {
+      synth.speak(u);
+      setStatus('正在朗读…（再点一次可停止）');
+    } catch (e) {
+      resetSpeakBtn(btn);
+      speakingBtn = null;
+      setStatus('朗读失败：' + (e && e.message ? e.message : '未知错误'), true);
+    }
+  }
+
+  if (btnSpeakBest) {
+    btnSpeakBest.dataset.origLabel = btnSpeakBest.textContent;
+    btnSpeakBest.addEventListener('click', function () {
+      var t = (bestOut.textContent || '').replace(/□/g, ' ');
+      speakText(t, btnSpeakBest);
+    });
+  }
+
+  /* ==========================================================
+     一键复制
+  ========================================================== */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    var origLabel = btn.dataset.origLabel || btn.textContent;
+
+    function showOk() {
+      btn.classList.add('copied');
+      btn.textContent = '✓ 已复制';
+      setStatus('密文已复制到剪贴板');
+      setTimeout(function () {
+        btn.classList.remove('copied');
+        btn.textContent = origLabel;
+      }, 1600);
+    }
+    function showFail() {
+      setStatus('复制失败，请长按密文手动复制', true);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showOk, function () {
+        if (fallbackCopy(text)) showOk(); else showFail();
+      });
+    } else {
+      if (fallbackCopy(text)) showOk(); else showFail();
+    }
+  }
+
+  if (btnCopy) {
+    btnCopy.dataset.origLabel = btnCopy.textContent;
+    btnCopy.addEventListener('click', function () {
+      var text = (encOut.textContent || '').trim();
+      if (!text) { setStatus('没有可复制的内容', true); return; }
+      copyText(text, btnCopy);
+    });
+  }
+
+  /* ==========================================================
+     按钮行为
+  ========================================================== */
+
+  /* 加密 */
+  document.getElementById('cBtnEnc').addEventListener('click', function () {
+    var v = inputEl.value;
+    if (!v.trim()) { hideAll(); setStatus(''); return; }
+    var cipher = encryptText(v);
+    hideAll();
+    if (!cipher) { setStatus('没有可加密的汉字', true); return; }
+    panelEnc.hidden = false;
+    encOut.textContent = cipher;
+    setStatus('密文长度 ' + cipher.length + ' · 可点「一键复制」');
+  });
+
+  /* 解密 */
+  document.getElementById('cBtnDec').addEventListener('click', function () {
+    var v = inputEl.value;
+    if (!v.trim()) { hideAll(); setStatus(''); return; }
+    var list = parseCipher(v);
+    if (!list) { hideAll(); setStatus('没有有效密文', true); return; }
+
+    currentSyllables = list;
+    hideAll();
+    panelDec.hidden = false;
+    pyOut.textContent = currentSyllables.map(function (s) { return s.py; }).join(' ');
+    setStatus('已解出 ' + currentSyllables.length + ' 个音节，点「搜字猜句」开始');
+  });
+
+  /* 搜字猜句 */
+  btnGuess.addEventListener('click', async function () {
+    if (busy) return;
+
+    stopSpeak();
+
+    if (!currentSyllables || !currentSyllables.length) {
+      var v = inputEl.value.trim();
+      if (!v) { setStatus('请先输入密文或点击解密', true); return; }
+      var list = parseCipher(v);
+      if (!list) { setStatus('没有有效密文', true); return; }
+      currentSyllables = list;
+    }
+
+    var valid = currentSyllables.filter(function (s) { return s.py !== '?'; });
+    if (!valid.length) { setStatus('没有有效音节', true); return; }
+
+    busy = true;
+    btnGuess.disabled = true;
+    hideAll();
+    panelCards.hidden = false;
+    cardsEl.innerHTML = '';
+    setStatus('开始搜字…共 ' + valid.length + ' 个音节');
+
+    var cardMap = {};
+    valid.forEach(function (s, i) {
+      var card = document.createElement('div');
+      card.className = 'c-card';
+      var head = document.createElement('div');
+      head.className = 'c-card-head';
+      head.innerHTML = '<span class="c-py">#' + (i + 1) + ' ' + s.py + '</span>'
+        + '<span class="c-state">搜索中…</span>';
+      card.appendChild(head);
+      var words = document.createElement('div');
+      words.className = 'c-words';
+      words.innerHTML = '<span class="c-empty">等待返回…</span>';
+      card.appendChild(words);
+      cardsEl.appendChild(card);
+      cardMap[i] = { card: card, head: head, words: words };
+    });
+
+    var enriched = new Array(valid.length);
+    var doneCount = 0;
+    var finished = false;
+
+    function finish(list) {
+      if (finished) return;
+      finished = true;
+      var data = list.filter(Boolean);
+      if (!data.length) {
+        setStatus('所有音节都没有搜到候选字，请检查网络后重试', true);
+        busy = false;
+        btnGuess.disabled = false;
+        return;
+      }
+
+      var totalChars = 0;
+      data.forEach(function (s) { totalChars += s.candidates.length; });
+
+      var chosen = data.map(function (s) {
+        return s.candidates.length ? s.candidates[0] : '□';
+      });
+
+      panelBest.hidden = false;
+      bestOut.textContent = chosen.join('');
+      bestMeta.textContent = '共 ' + data.length + ' 个音节 · 收得 ' + totalChars + ' 个候选字 · 每个音节取词频最高的字 · 可点下方修正';
+
+      renderCards(data, chosen);
+      panelCards.hidden = false;
+      setStatus('完成！点候选字可修正 · 也可点「朗读还原句子」');
+      busy = false;
+      btnGuess.disabled = false;
+    }
+
+    for (var i = 0; i < valid.length; i++) {
+      (function (idx2) {
+        var s = valid[idx2];
+        var ui = cardMap[idx2];
+        searchSyllable(s.py).then(function (res) {
+          enriched[idx2] = {
+            py: s.py,
+            charCount: res.charCount,
+            candidates: res.candidates
+          };
+          ui.head.querySelector('.c-state').textContent =
+            res.candidates.length + ' 个同音字';
+          ui.words.innerHTML = '';
+          if (!res.candidates.length) {
+            var em = document.createElement('span');
+            em.className = 'c-empty';
+            em.textContent = '没搜到同音字';
+            ui.words.appendChild(em);
+          } else {
+            res.candidates.slice(0, 30).forEach(function (ch, k) {
+              var c = document.createElement('span');
+              c.className = 'c-cand';
+              c.style.setProperty('--i', k);
+              c.innerHTML = ch + '<span class="cnt">' + (res.charCount[ch] || 0) + '</span>';
+              ui.words.appendChild(c);
+            });
+          }
+          doneCount++;
+          if (doneCount === valid.length) finish(enriched);
+        }).catch(function () {
+          enriched[idx2] = { py: s.py, charCount: {}, candidates: [] };
+          ui.head.querySelector('.c-state').textContent = '搜索失败';
+          ui.words.innerHTML = '<span class="c-empty">网络错误</span>';
+          doneCount++;
+          if (doneCount === valid.length) finish(enriched);
+        });
+      })(i);
+      if (i < valid.length - 1) {
+        await new Promise(function (r) { setTimeout(r, 120); });
+      }
+    }
+  });
+
+  function renderCards(searchData, chosen) {
+    cardsEl.innerHTML = '';
+    var activeArr = chosen.slice();
+
+    searchData.forEach(function (s, i) {
+      var card = document.createElement('div');
+      card.className = 'c-card';
+      var head = document.createElement('div');
+      head.className = 'c-card-head';
+      head.innerHTML = '<span class="c-py">#' + (i + 1) + ' ' + s.py + '</span>'
+        + '<span class="c-state">当前：' + activeArr[i] + '</span>';
+      card.appendChild(head);
+
+      var words = document.createElement('div');
+      words.className = 'c-words';
+      if (!s.candidates.length) {
+        var em = document.createElement('span');
+        em.className = 'c-empty';
+        em.textContent = '无候选';
+        words.appendChild(em);
+      } else {
+        s.candidates.slice(0, 40).forEach(function (ch, k) {
+          var c = document.createElement('span');
+          c.className = 'c-cand' + (ch === activeArr[i] ? ' active' : '');
+          c.style.setProperty('--i', k);
+          c.innerHTML = ch + '<span class="cnt">' + (s.charCount[ch] || 0) + '</span>';
+          c.addEventListener('click', function () {
+            activeArr[i] = ch;
+            bestOut.textContent = activeArr.join('');
+            words.querySelectorAll('.c-cand').forEach(function (x) { x.classList.remove('active'); });
+            c.classList.add('active');
+            head.querySelector('.c-state').textContent = '当前：' + ch;
+          });
+          words.appendChild(c);
+        });
+      }
+      card.appendChild(words);
+      cardsEl.appendChild(card);
+    });
+  }
+
+  function clearAll() {
+    stopSpeak();
+    inputEl.value = '';
+    currentSyllables = null;
+    hideAll();
+    setStatus('');
+    inputEl.focus();
+  }
+
+  document.getElementById('cBtnClr').addEventListener('click', clearAll);
+  document.getElementById('cipherTopClear').addEventListener('click', clearAll);
+
+  window.addEventListener('hashchange', function () { stopSpeak(); });
+  window.addEventListener('pagehide', function () { stopSpeak(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopSpeak();
+  });
+
+})();
+</script>
+
+</body>
+</html>
