@@ -213,6 +213,39 @@
     color:var(--red);font-family:var(--serif);font-size:12px;font-weight:900;line-height:1.1;
     text-align:center;transform:rotate(-12deg);opacity:.32;pointer-events:none}
 
+  /* ===== 黑名单 · 查看原因 ===== */
+  .bl-reason-btn{
+    position:relative;z-index:2;
+    display:inline-flex;align-items:center;gap:7px;
+    margin-top:15px;padding:7px 14px;
+    font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--red);background:rgba(255,255,255,.42);
+    border:1px solid rgba(138,58,44,.45);border-radius:6px;
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease, transform .12s ease, box-shadow .2s ease;
+  }
+  .bl-reason-btn:hover{background:rgba(255,255,255,.82);border-color:var(--red);
+    box-shadow:0 6px 14px -10px rgba(138,58,44,.8)}
+  .bl-reason-btn:active{transform:translateY(1px);box-shadow:none}
+  .bl-reason-btn .arw{font-size:9px;line-height:1;display:inline-block;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+  .bl-reason-btn[aria-expanded="true"] .arw{transform:rotate(180deg)}
+
+  .bl-reason{
+    position:relative;z-index:2;
+    margin-top:12px;padding:16px 18px;
+    border-left:3px solid var(--red);
+    background:rgba(255,255,255,.42);
+    border-radius:0 8px 8px 0;
+    animation:reasonIn .4s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes reasonIn{
+    from{opacity:0;translate:0 -8px}
+    to{opacity:1;translate:0 0}
+  }
+  .bl-reason p{font-size:13.4px;color:var(--ink-dim);line-height:1.95;max-width:560px}
+  .bl-reason p+p{margin-top:10px}
+
   .fire{display:flex;gap:20px;align-items:center;margin-top:20px;padding:24px 28px;
     border-radius:12px;border:1px solid var(--line);background:var(--paper-soft)}
   .fire-icon{font-size:34px;line-height:1;flex:none}
@@ -720,6 +753,23 @@
             他曾看中早已废弃的《八集动画》项目并决定将其重启，该项目后来升级为入队考核的"八集问题"。
             此后，杨星棋被拉入大小地球黑名单，不再是大小地球队队员。
           </p>
+
+          <button class="bl-reason-btn" id="blReasonBtn" type="button"
+                  aria-expanded="false" aria-controls="blReason">
+            <span class="lbl">查看原因</span><span class="arw" aria-hidden="true">▼</span>
+          </button>
+
+          <div class="bl-reason" id="blReason" hidden>
+            <p>
+              杨星棋虽然是一名优秀的队员，但是在与队长的交谈中，队长发现杨星棋是精神病，
+              竟然说出"纳粹是正义的"类似的话，于是队长迫不得已把他拉入黑名单，
+              并且对他进行击打腿部的治疗方法。
+            </p>
+            <p>
+              目前治疗已经取得一点点成功，杨星棋在最新与队长的对话中已经说纳粹是邪恶的了，
+              有望重新加入大小地球队。
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -1464,6 +1514,28 @@
     }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
 
     els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---- 黑名单：查看原因 ---- */
+  (function blacklistReason() {
+    var btn = document.getElementById('blReasonBtn');
+    var box = document.getElementById('blReason');
+    if (!btn || !box) return;
+
+    var lbl = btn.querySelector('.lbl');
+
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      if (open) {
+        btn.setAttribute('aria-expanded', 'false');
+        if (lbl) lbl.textContent = '查看原因';
+        box.hidden = true;
+      } else {
+        btn.setAttribute('aria-expanded', 'true');
+        if (lbl) lbl.textContent = '收起原因';
+        box.hidden = false;
+      }
+    });
   })();
 
   route();
