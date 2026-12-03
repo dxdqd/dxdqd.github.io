@@ -366,6 +366,93 @@
     background:var(--red-tint);border:1px dashed rgba(138,58,44,.55);
   }
 
+  /* ===== 陈冲势力 ===== */
+  .faction-grid{display:grid;gap:14px}
+  .faction-card{
+    position:relative;padding:24px 26px;
+    border:1px solid var(--line);border-left:3px solid var(--red);
+    border-radius:12px;background:var(--paper-soft);overflow:hidden;
+  }
+  .faction-card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(43,36,29,.028) 0 1px,transparent 1px 5px);
+  }
+  .faction-card > *{position:relative;z-index:1}
+  .fc-kicker{
+    display:block;font-size:10.5px;font-weight:700;letter-spacing:.24em;
+    color:var(--ink-faint);margin-bottom:6px;
+  }
+  .faction-card h3{
+    font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:9px;
+  }
+  .faction-card .fc-name{
+    font-family:var(--serif);font-size:clamp(22px,4.6vw,28px);font-weight:900;
+    letter-spacing:.1em;line-height:1.35;color:var(--red);
+  }
+  .faction-card .fc-sub{
+    margin-top:6px;font-size:13px;color:var(--ink-dim);line-height:1.8;
+  }
+  .faction-card p{
+    font-size:13.8px;color:var(--ink-dim);line-height:1.9;
+  }
+  .faction-card .dossier{margin-top:16px}
+
+  .virus-box{
+    margin-top:16px;border-radius:8px;overflow:hidden;
+    border:1px solid rgba(43,36,29,.55);
+    box-shadow:0 12px 26px -20px rgba(43,36,29,.9);
+  }
+  .virus-bar{
+    display:flex;align-items:center;gap:7px;
+    padding:7px 12px;font-size:11px;letter-spacing:.06em;
+    color:#93a89e;background:#232c27;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  .virus-bar i{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+  .virus-screen{
+    min-height:140px;padding:12px;display:flex;align-items:flex-end;
+    background:
+      radial-gradient(120% 90% at 22% 12%, rgba(47,99,88,.42), transparent 62%),
+      linear-gradient(160deg,#1b231f,#2b241d);
+  }
+  .virus-taskbar{
+    width:100%;display:flex;align-items:center;gap:8px;
+    padding:6px 9px;border-radius:6px;
+    background:rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .vt-start{color:#8fa39a;font-size:13px;line-height:1;flex:none}
+  .vt-gap{flex:1;min-width:0}
+  .vt-virus{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:3px 10px;border-radius:4px;
+    font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    color:#f0c9bf;background:rgba(138,58,44,.3);
+    border:1px solid rgba(138,58,44,.75);
+    white-space:nowrap;flex:none;
+    animation:virusBlink 2.6s ease-in-out infinite;
+  }
+  .vt-virus::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:#e08876;flex:none;
+  }
+  @keyframes virusBlink{0%,100%{opacity:1}50%{opacity:.45}}
+
+  .faction-card .curse{
+    margin-top:14px;padding:15px 18px;border-radius:9px;
+    font-size:13.4px;line-height:1.9;color:var(--ink-dim);
+    background:var(--red-tint);border:1px dashed rgba(138,58,44,.55);
+  }
+  .faction-card .curse b{color:var(--red);font-weight:700}
+
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .skill-tag{
+    font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;
+    color:var(--teal);background:var(--teal-tint);
+    border:1px dashed var(--teal);
+  }
+
   .fire{display:flex;gap:20px;align-items:center;margin-top:20px;padding:24px 28px;
     border-radius:12px;border:1px solid var(--line);background:var(--paper-soft)}
   .fire-icon{font-size:34px;line-height:1;flex:none}
@@ -449,132 +536,6 @@
     font-size:12px;color:var(--ink-dim)}
   .ov-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
 
-  .cipher-view{min-height:100vh;display:flex;flex-direction:column}
-  .cipher-main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:28px 20px 64px}
-
-  .cipher-head{text-align:center;margin-bottom:26px}
-  .c-seal{
-    width:40px;height:40px;margin:0 auto 12px;border-radius:50%;
-    display:grid;place-items:center;
-    font-family:var(--serif);font-size:16px;font-weight:700;color:#fdf3e2;
-    background:radial-gradient(circle at 34% 28%,#a8434a,#8a3a2c 60%,#6d2c22);
-    box-shadow:0 6px 16px rgba(138,58,44,.3), inset 0 1px 1px rgba(255,255,255,.28);
-  }
-  .cipher-head h1{font-size:clamp(23px,5.2vw,29px);font-weight:900;letter-spacing:.06em;line-height:1.35}
-  .cipher-head p{margin-top:10px;font-size:13px;color:var(--ink-dim);line-height:1.85}
-
-  .c-panel{
-    position:relative;margin-bottom:14px;padding:20px;
-    border:1px solid var(--line);border-radius:12px;
-    background:var(--paper-soft);
-  }
-  .c-panel.hero{
-    border-color:rgba(47,99,88,.3);
-    background:linear-gradient(180deg, rgba(47,99,88,.06), rgba(47,99,88,0)), var(--paper-soft);
-  }
-
-  .c-label{
-    display:flex;align-items:center;gap:8px;margin:0 0 10px;
-    font-size:12.5px;font-weight:700;color:var(--ink-dim);letter-spacing:.02em;
-  }
-  .c-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
-
-  .cipher-input{
-    display:block;width:100%;min-height:120px;resize:vertical;
-    border:1px solid var(--line);border-radius:8px;
-    padding:12px 14px;color:var(--ink);
-    background:rgba(255,255,255,.34);
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:14px;line-height:28px;
-    outline:none;overflow:auto;
-    transition:border-color .2s, box-shadow .2s, background .2s;
-  }
-  .cipher-input:hover{border-color:rgba(43,36,29,.34)}
-  .cipher-input:focus{
-    border-color:var(--teal);
-    background:rgba(255,255,255,.62);
-    box-shadow:0 0 0 3px var(--teal-tint);
-  }
-  .cipher-input::placeholder{color:var(--ink-faint)}
-
-  .c-btns{display:grid;grid-template-columns:1fr 1fr 1.3fr .85fr;gap:9px;margin-top:16px}
-  .c-btns .btn{padding:0 10px;min-height:44px;font-size:13.5px}
-
-  .c-box{
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    word-break:break-all;white-space:pre-wrap;
-    padding:14px 16px;border:1px solid var(--line);border-radius:8px;
-    background:rgba(43,36,29,.045);color:var(--ink);
-    font-size:13px;line-height:1.9;
-  }
-
-  .c-best{
-    position:relative;text-align:center;word-break:break-all;
-    min-height:64px;padding:22px 18px;
-    font-family:var(--serif);font-size:27px;font-weight:700;
-    letter-spacing:.12em;line-height:1.55;color:var(--ink);
-    border:1px solid rgba(47,99,88,.34);border-radius:12px;
-    background:rgba(47,99,88,.07);
-  }
-  .c-best::after{
-    content:"印";position:absolute;top:8px;right:10px;
-    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-    border:1px solid rgba(138,58,44,.4);color:rgba(138,58,44,.62);
-    font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:0;
-  }
-
-  .c-hint{margin:12px 0 0;font-size:11.5px;line-height:1.8;color:var(--ink-faint)}
-  .c-status{min-height:18px;margin:16px 0 0;text-align:center;font-size:12px;line-height:1.7;color:var(--ink-dim)}
-  .c-status.err{color:var(--red)}
-
-  .c-speak{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-  .c-speak .btn{min-height:40px;padding:9px 18px;font-size:13px}
-  .c-speak .btn.is-speaking{
-    border-color:var(--teal);color:var(--teal);background:var(--teal-tint);
-    box-shadow:inset 0 0 0 1px var(--teal);
-    animation:speakPulse 1.4s ease-in-out infinite;
-  }
-  @keyframes speakPulse{
-    0%,100%{box-shadow:0 0 0 0 rgba(47,99,88,0)}
-    50%{box-shadow:0 0 0 5px rgba(47,99,88,.12)}
-  }
-  .c-speak-hint{font-size:11px;color:var(--ink-faint);line-height:1.6}
-
-  .c-copy-btn.copied{
-    background:var(--teal-tint);border-color:var(--teal);color:var(--teal);
-  }
-
-  .c-card{
-    margin-bottom:10px;padding:14px;border-radius:10px;
-    border:1px solid var(--line);background:var(--paper);
-  }
-  .c-card:last-child{margin-bottom:0}
-  .c-card-head{
-    display:flex;justify-content:space-between;align-items:center;
-    gap:8px;margin-bottom:11px;flex-wrap:wrap;
-  }
-  .c-py{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:13px;font-weight:700;color:var(--gold)}
-  .c-state{font-size:11px;color:var(--ink-faint)}
-
-  .c-words{display:flex;flex-wrap:wrap;gap:7px}
-  .c-cand{
-    display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    min-width:35px;padding:6px 10px;font-size:15px;cursor:pointer;
-    border:1px solid var(--line);border-radius:7px;
-    color:var(--ink);background:transparent;
-    transition:background .16s, border-color .16s, color .16s, transform .16s;
-  }
-  .c-cand:hover{border-color:var(--gold);transform:translateY(-1px)}
-  .c-cand.active{
-    background:var(--teal);border-color:var(--teal);
-    color:var(--paper-soft);font-weight:700;
-  }
-  .c-cand .cnt{font-size:9px;opacity:.62}
-  .c-cand.active .cnt{opacity:.85}
-
-  .c-empty{font-size:12px;color:var(--ink-faint)}
-
   .reveal{opacity:0}
   .reveal.in{
     animation:revealIn .72s cubic-bezier(.22,.61,.36,1) both;
@@ -631,23 +592,6 @@
     to{opacity:1;transform:none}
   }
 
-  .c-panel:not([hidden]){
-    animation:panelIn .45s cubic-bezier(.22,.61,.36,1) both;
-  }
-  @keyframes panelIn{
-    from{opacity:0;translate:0 10px}
-    to{opacity:1;translate:0 0}
-  }
-
-  .c-cand{
-    animation:candIn .28s cubic-bezier(.22,.61,.36,1) backwards;
-    animation-delay:calc(var(--i,0) * 10ms);
-  }
-  @keyframes candIn{
-    from{opacity:0;transform:translateY(6px) scale(.9)}
-    to{opacity:1;transform:none}
-  }
-
   .done-icon{animation:popIn .55s cubic-bezier(.22,.61,.36,1) both}
   @keyframes popIn{
     0%{transform:scale(.3);opacity:0}
@@ -665,13 +609,11 @@
     .cards-2,.cs{grid-template-columns:1fr}
     .section{padding:48px 0}
     .panel{padding:26px 20px}
+    .faction-card{padding:22px 18px}
     .fire{flex-direction:column;text-align:center}
     .quiz-main{padding:20px 16px 52px}
     .quiz-card{padding:22px 18px 20px}
     .q-text{font-size:16.5px}
-    .cipher-main{padding:20px 16px 52px}
-    .c-btns{grid-template-columns:1fr 1fr;gap:8px}
-    .c-best{font-size:23px;letter-spacing:.1em;padding:20px 16px}
     .card:hover,.step:hover,.cs-item:hover{transform:none;box-shadow:none}
     .bl-void{display:none}
 
@@ -720,10 +662,10 @@
         <a href="#members">队员</a>
         <a href="#blacklist">黑名单</a>
         <a href="#wanted">通缉令</a>
+        <a href="#chenchong">陈冲势力</a>
         <a href="#exam">考核</a>
         <a href="#custom">习俗</a>
         <a href="#balance">圆方</a>
-        <a href="#tool">密语</a>
       </nav>
       <button class="btn btn-primary btn-sm" data-open-quiz>开始考核</button>
     </div>
@@ -742,7 +684,6 @@
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" data-open-quiz>开始入队考核</button>
-            <button class="btn btn-ghost" data-open-cipher>试试加密法</button>
             <a class="btn btn-ghost" href="#creed">了解团队理念</a>
           </div>
           <dl class="ledger-mini">
@@ -953,6 +894,7 @@
             <div><dt>代号</dt><dd class="big">坏人</dd></div>
             <div><dt>性别</dt><dd>女</dd></div>
             <div><dt>外貌</dt><dd>戴眼镜 · 身高与队长相仿</dd></div>
+            <div><dt>常出没地</dt><dd>学校操场 · 上午第二节课下后、周一三五下午最后一节课后可能出现</dd></div>
             <div><dt>状态</dt><dd class="danger">在逃</dd></div>
             <div><dt>档案编号</dt><dd>BD-W-0001</dd></div>
           </dl>
@@ -978,6 +920,84 @@
       <p class="wanted-note">
         通缉令与黑名单并列保存：黑名单是"已经处理完的人"，通缉令是"还没处理完的人"。
         档案一旦建立，不因时间而撤销。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="chenchong">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>陈冲势力</h2>
+        <p class="sec-desc">
+          有些东西，大小地球队发现了，但不会做出任何干预。陈冲势力是第一个——
+          它就在学校里，公开存在，记录在案。我们不碰它，只把它写下来。
+        </p>
+      </div>
+
+      <div class="faction-grid">
+
+        <article class="faction-card">
+          <span class="fc-kicker">档案 · 001 · 首领</span>
+          <h3 class="fc-name">陈冲</h3>
+          <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
+          <dl class="dossier">
+            <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
+            <div><dt>势力范围</dt><dd>全校师生</dd></div>
+            <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体</dd></div>
+            <div><dt>队方态度</dt><dd>发现 · 不予干预</dd></div>
+          </dl>
+        </article>
+
+        <article class="faction-card">
+          <span class="fc-kicker">物证 · 陈冲病毒</span>
+          <h3>藏在 U 盘里的东西</h3>
+          <p>
+            病毒由陈冲研制，装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
+            "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
+          </p>
+          <div class="virus-box">
+            <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
+            <div class="virus-screen">
+              <div class="virus-taskbar">
+                <span class="vt-start">⊞</span>
+                <span class="vt-gap"></span>
+                <span class="vt-virus">陈冲（F：）</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="faction-card">
+          <span class="fc-kicker">例外 · 001 · 免疫者</span>
+          <h3 class="fc-name">7 班语文老师</h3>
+          <p class="fc-sub">全校唯一一个没有加入陈冲势力的人</p>
+          <dl class="dossier">
+            <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
+            <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
+            <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
+          </dl>
+          <p class="curse">
+            因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
+            门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">闭眼看天花板</span>
+            <span class="skill-tag">以及其他未被记录的技能</span>
+          </div>
+        </article>
+
+        <div class="panel">
+          <h3 style="color:var(--teal)">继续调查</h3>
+          <p>
+            队长与杨星祺会继续调查陈冲势力。调查归调查，干预归干预——
+            大小地球队暂时不打算做后者。
+          </p>
+        </div>
+
+      </div>
+
+      <p class="wanted-note">
+        另：通缉令上代号"坏人"的嫌疑人，经查为陈冲势力成员，档案 BD-W-0001 与本档案合并保存。
       </p>
     </div>
   </section>
@@ -1098,35 +1118,6 @@
     </div>
   </section>
 
-  <section class="section" id="tool">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>大小地球加密法</h2>
-        <p class="sec-desc">把汉字拆成声母与韵母的坐标，写成只有队员读得懂的一行密文。也能反过来，从音节里把句子找回来。</p>
-      </div>
-
-      <div class="cards cards-3">
-        <div class="card">
-          <h3>加密</h3>
-          <p>中文转拼音，再按字母表映射为 Y / Z / Q 坐标，句与句之间用点分隔。同一段文字，永远得到同一串密文。</p>
-        </div>
-        <div class="card">
-          <h3>解密</h3>
-          <p>读回密文中的字母与声调，还原出带调拼音，是后续猜句的唯一线索。</p>
-        </div>
-        <div class="card">
-          <h3>搜字猜句</h3>
-          <p>逐音节检索同音字，按词频高低排成候选。点一个字，结果立刻改写——机器给建议，队员做决定。</p>
-        </div>
-      </div>
-
-      <div class="cta-row">
-        <button class="btn btn-primary" data-open-cipher>打开加密工具</button>
-        <span class="cta-note">纯浏览器本地运算 · 不会上传你的内容</span>
-      </div>
-    </div>
-  </section>
-
   <footer class="footer">
     <div class="wrap">
       <svg viewBox="162 135 930 930" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -1167,70 +1158,19 @@
       <div class="done-icon">✓</div>
       <h2>答卷已提交</h2>
       <p id="doneInfo">TXT 文件已开始下载，请到手机的"下载"文件夹中查看。</p>
+
+      <dl class="ledger-mini" style="margin:22px auto 0;text-align:left">
+        <div><dt>队长邮箱</dt><dd>dxdqd0@qq.com</dd></div>
+        <div><dt>队长微信</dt><dd>dxdqd0</dd></div>
+        <div><dt>队长QQ</dt><dd>504526198</dd></div>
+      </dl>
+
       <div class="done-actions">
         <button class="btn btn-ghost" id="saveAgainBtn">再次下载</button>
         <button class="btn btn-ghost" id="backHomeBtn">返回官网</button>
         <button class="btn btn-primary" id="restartBtn">重新填写</button>
       </div>
     </section>
-  </main>
-</div>
-
-<div class="cipher-view" id="cipherView" hidden>
-  <header class="quiz-top">
-    <button class="icon-btn" id="cipherBackBtn" type="button">← 返回官网</button>
-    <div class="q-title">大小地球加密法</div>
-    <button class="icon-btn" id="cipherTopClear" type="button">清空</button>
-  </header>
-
-  <main class="cipher-main">
-    <div class="cipher-head">
-      <span class="c-seal">密</span>
-      <h1>大小地球加密法</h1>
-      <p>让文字隐去原貌，再从音节中寻找它的线索</p>
-    </div>
-
-    <div class="c-panel hero">
-      <p class="c-label">输入内容</p>
-      <textarea class="cipher-input" id="cInput" placeholder="输入中文，或粘贴密文后点解密…"></textarea>
-      <div class="c-btns">
-        <button class="btn btn-primary" id="cBtnEnc" type="button">加密</button>
-        <button class="btn btn-ghost" id="cBtnDec" type="button">解密</button>
-        <button class="btn btn-gold" id="cBtnGuess" type="button">搜字猜句</button>
-        <button class="btn btn-ghost" id="cBtnClr" type="button">清空</button>
-      </div>
-    </div>
-
-    <div class="c-panel" id="cPanelEnc" hidden>
-      <p class="c-label">加密结果 · CIPHER</p>
-      <div class="c-box" id="cEncOut"></div>
-      <div class="c-speak">
-        <button class="btn btn-primary btn-sm c-copy-btn" id="cBtnCopy" type="button">📋 一键复制</button>
-        <span class="c-speak-hint">复制后可直接粘贴发送</span>
-      </div>
-    </div>
-
-    <div class="c-panel" id="cPanelDec" hidden>
-      <p class="c-label">拼音解析 · PINYIN</p>
-      <div class="c-box" id="cPyOut"></div>
-    </div>
-
-    <div class="c-panel" id="cPanelBest" hidden>
-      <p class="c-label">最可能的还原结果</p>
-      <div class="c-best" id="cBestOut"></div>
-      <p class="c-hint" id="cBestMeta"></p>
-      <div class="c-speak">
-        <button class="btn btn-primary btn-sm" id="cBtnSpeakBest" type="button">🔊 朗读还原句子</button>
-        <span class="c-speak-hint">点击可朗读 / 再点停止</span>
-      </div>
-    </div>
-
-    <div class="c-panel" id="cPanelCards" hidden>
-      <p class="c-label">候选汉字 · 点击任意字即可修正结果</p>
-      <div id="cCards"></div>
-    </div>
-
-    <p class="c-status" id="cStatus" role="status" aria-live="polite"></p>
   </main>
 </div>
 
@@ -1246,8 +1186,6 @@
     <span><i style="background:var(--teal)"></i>当前题</span>
   </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3/dist/index.js"></script>
 
 <script>
 /* ==========================================================
@@ -1310,7 +1248,6 @@
 
   var siteView   = document.getElementById('siteView');
   var quizView   = document.getElementById('quizView');
-  var cipherView = document.getElementById('cipherView');
 
   var quizCard   = document.getElementById('quizCard');
   var doneCard   = document.getElementById('doneCard');
@@ -1586,12 +1523,6 @@
     location.hash = '#/quiz';
   }
 
-  function openCipher() {
-    savedScrollY = window.scrollY || 0;
-    if (location.hash === '#/cipher') { route(); return; }
-    location.hash = '#/cipher';
-  }
-
   function closeView() {
     try {
       history.pushState('', document.title, location.pathname + location.search);
@@ -1605,13 +1536,10 @@
   function route() {
     var hash = location.hash;
     var isQuiz = (hash === '#/quiz');
-    var isCipher = (hash === '#/cipher');
-    var isSub = isQuiz || isCipher;
 
-    siteView.hidden = isSub;
+    siteView.hidden = isQuiz;
     quizView.hidden = !isQuiz;
-    cipherView.hidden = !isCipher;
-    document.body.classList.toggle('is-quiz', isSub);
+    document.body.classList.toggle('is-quiz', isQuiz);
 
     if (isQuiz) {
       if (!quizOpen) {
@@ -1626,20 +1554,15 @@
       quizOpen = false;
       overviewPanel.hidden = true;
       document.body.style.overflow = '';
-      if (isCipher) window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
 
   document.querySelectorAll('[data-open-quiz]').forEach(function (btn) {
     btn.addEventListener('click', openQuiz);
   });
-  document.querySelectorAll('[data-open-cipher]').forEach(function (btn) {
-    btn.addEventListener('click', openCipher);
-  });
 
   backBtn.addEventListener('click', closeView);
   backHomeBtn.addEventListener('click', closeView);
-  document.getElementById('cipherBackBtn').addEventListener('click', closeView);
 
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
@@ -1686,7 +1609,7 @@
     var root = document.getElementById('siteView');
     if (!root) return;
 
-    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row,.bl-item,.poster';
+    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row,.bl-item,.poster,.faction-card,.wanted-note';
     var els = Array.prototype.slice.call(root.querySelectorAll(sel));
     if (!els.length) return;
 
@@ -1746,698 +1669,6 @@
   })();
 
   route();
-})();
-</script>
-
-<script>
-/* ==========================================================
-   II. 大小地球加密法
-========================================================== */
-(function () {
-  'use strict';
-
-  var LETTERS = {
-    a:['Y','0'],b:['Y','1'],c:['Y','2'],d:['Y','3'],e:['Y','4'],f:['Y','5'],g:['Y','6'],h:['Y','7'],
-    i:['Z','0'],j:['Z','1'],k:['Z','2'],l:['Z','3'],m:['Z','4'],n:['Z','5'],o:['Z','6'],p:['Z','7'],
-    q:['Z','8'],r:['Z','9'],s:['Z','Q5'],t:['Z','Q6'],u:['Z','Q7'],v:['Z','Q8'],w:['Z','Q2'],x:['Z','Q3'],
-    y:['Y','Y'],z:['Z','Z']
-  };
-  var REV = {};
-  Object.keys(LETTERS).forEach(function(k){ REV[LETTERS[k][0]+'|'+LETTERS[k][1]]=k; });
-  var VOWEL = 'aeiouv';
-
-  function tonePos(s){
-    var p=s.indexOf('a'); if(p>=0)return p;
-    p=s.indexOf('o'); if(p>=0)return p;
-    p=s.indexOf('e'); if(p>=0)return p;
-    var last=-1; for(var i=0;i<s.length;i++) if(VOWEL.indexOf(s[i])>=0) last=i;
-    return last;
-  }
-
-  function hanziToPinyin(ch){
-    if(!window.pinyinPro||!window.pinyinPro.pinyin) return null;
-    try{
-      var arr=window.pinyinPro.pinyin(ch,{toneType:'num',type:'array'});
-      if(!arr||!arr.length) return null;
-      return String(arr[0]).replace(/[üǖǘǚǜ]/g,'v');
-    }catch(e){ return null; }
-  }
-
-  function charPinyin(ch){
-    if(!window.pinyinPro||!window.pinyinPro.pinyin) return null;
-    try{
-      return window.pinyinPro.pinyin(ch,{toneType:'num'}).replace(/[üǖǘǚǜ]/g,'v');
-    }catch(e){ return null; }
-  }
-
-  function encryptSyllable(raw){
-    var s=raw.toLowerCase().replace(/[üǖǘǚǜ]/g,'v').trim();
-    var tone=null;
-    var m=s.match(/^([a-z]+)([0-5])?$/);
-    if(!m) return null;
-    s=m[1];
-    if(m[2]){
-      var d=m[2];
-      if(d==='1') tone='1'; else if(d==='2') tone='2';
-      else if(d==='3') tone='3'; else if(d==='4') tone='0';
-    }
-    var tp=(tone!==null)?tonePos(s):-1;
-    var out='', firstRegion='';
-    for(var i=0;i<s.length;i++){
-      var code=LETTERS[s[i]]; if(!code) return null;
-      var region=code[0], num=code[1];
-      if(i===0){ out+=region+num; firstRegion=region; }
-      else if(region===firstRegion) out+=num;
-      else if(num.charAt(0)==='Q'&&firstRegion==='Y') out+=num;
-      else out+=region+num;
-      if(i===tp) out+='X'+tone;
-    }
-    return out;
-  }
-
-  function encryptText(text){
-    var out=[];
-    for(var i=0;i<text.length;i++){
-      var ch=text[i];
-      if(/[\u4e00-\u9fa5]/.test(ch)){
-        var py=hanziToPinyin(ch);
-        if(!py){ out.push('?'); continue; }
-        out.push(encryptSyllable(py)||'?');
-      }
-    }
-    return out.join('.');
-  }
-
-  function decryptSegment(seg){
-    seg=seg.trim(); if(!seg) return '';
-    var firstRegion=seg.charAt(0);
-    if(firstRegion!=='Y'&&firstRegion!=='Z') return '?';
-    var i=1;
-    function readNum(){
-      if(i>=seg.length) return null;
-      var c=seg.charAt(i);
-      if(c==='Q'){ var n=seg.substr(i,2); if(!/^Q[0-9]$/.test(n)) return null; i+=2; return n; }
-      if(c==='Y'||c==='Z'){ i++; return c; }
-      if(/[0-9]/.test(c)){ i++; return c; }
-      return null;
-    }
-    var letters=[], num=readNum();
-    if(num===null) return '?';
-    var ch=REV[firstRegion+'|'+num];
-    if(!ch) return '?';
-    letters.push({ch:ch,tone:null});
-
-    while(i<seg.length){
-      var c=seg.charAt(i);
-      if(c==='X'){
-        var t=seg.charAt(i+1);
-        if(!/[0-3]/.test(t)) return '?';
-        if(letters.length) letters[letters.length-1].tone=t;
-        i+=2; continue;
-      }
-      var region,n2;
-      if(c==='Y'||c==='Z'){ region=c; i++; n2=readNum(); }
-      else if(c==='Q'){ region='Z'; n2=seg.substr(i,2); if(!/^Q[0-9]$/.test(n2)) return '?'; i+=2; }
-      else if(/[0-9]/.test(c)){ region=firstRegion; n2=c; i++; }
-      else return '?';
-      if(n2===null) return '?';
-      var letter=REV[region+'|'+n2];
-      if(!letter) return '?';
-      letters.push({ch:letter,tone:null});
-    }
-
-    var syl='', tone=null;
-    for(var j=0;j<letters.length;j++){
-      syl+=letters[j].ch;
-      if(letters[j].tone!==null) tone=letters[j].tone;
-    }
-    if(tone!==null) syl+=(tone==='0'?'4':tone);
-    return syl;
-  }
-
-  /* ==========================================================
-     百度联想搜索（JSONP）
-  ========================================================== */
-  var jsonpSeq = 0;
-
-  function baiduSuggest(kw, timeoutMs) {
-    return new Promise(function (resolve) {
-      timeoutMs = timeoutMs || 3000;
-      var cbName = 'bd_' + (++jsonpSeq) + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-      var script = document.createElement('script');
-      var done = false;
-      var timer = setTimeout(function () { finish([]); }, timeoutMs);
-
-      function finish(list) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        try { script.remove(); } catch (e) {}
-        try { window[cbName] = undefined; } catch (e) {}
-        resolve(list);
-      }
-
-      window[cbName] = function (data) {
-        finish(data && data.s ? data.s : []);
-      };
-      script.onerror = function () { finish([]); };
-      script.src = 'https://suggestion.baidu.com/su?wd='
-        + encodeURIComponent(kw)
-        + '&cb=' + cbName
-        + '&t=' + Date.now();
-      document.head.appendChild(script);
-    });
-  }
-
-  /* 从联想列表中逐字提取目标拼音的汉字 */
-  function collectFromList(list, targetPy, charCount, charOrder, charSet) {
-    if (!list || !list.length) return;
-    for (var wi = 0; wi < list.length; wi++) {
-      var w = list[wi];
-      if (!w || typeof w !== 'string') continue;
-      var weight = Math.max(1, list.length - wi);
-      for (var k = 0; k < w.length; k++) {
-        var ch = w[k];
-        if (!/[\u4e00-\u9fa5]/.test(ch)) continue;
-        var cp = charPinyin(ch);
-        if (cp === targetPy) {
-          if (!charSet.has(ch)) {
-            charSet.add(ch);
-            charOrder.push(ch);
-          }
-          charCount[ch] = (charCount[ch] || 0) + weight;
-        }
-      }
-    }
-  }
-
-  /* 单一引擎但多查询变体：分三批查，提高候选字覆盖率 */
-  async function searchSyllable(py) {
-    var base = py.replace(/[0-5]$/, '');
-
-    var charCount = {};
-    var charOrder = [];
-    var charSet = new Set();
-
-    /* 第一批：核心查询（并发） */
-    var coreQueries = [
-      base,
-      base + '字',
-      base + ' 是什么字'
-    ];
-    var results1 = await Promise.all(coreQueries.map(function (q) {
-      return baiduSuggest(q, 3000);
-    }));
-    results1.forEach(function (list) {
-      collectFromList(list, py, charCount, charOrder, charSet);
-    });
-
-    /* 第二批：扩展查询（结果太少才发） */
-    if (charOrder.length < 8) {
-      var extraQueries = [
-        base + ' 拼音',
-        base + ' 汉字',
-        base + ' 读音',
-        base + ' 组词'
-      ];
-      var results2 = await Promise.all(extraQueries.map(function (q) {
-        return baiduSuggest(q, 3000);
-      }));
-      results2.forEach(function (list) {
-        collectFromList(list, py, charCount, charOrder, charSet);
-      });
-    }
-
-    /* 第三批：补充查询（仍然太少才发） */
-    if (charOrder.length < 5) {
-      var results3 = await Promise.all([
-        baiduSuggest(base + ' 读什么', 3000),
-        baiduSuggest(base + ' 怎么读', 3000),
-        baiduSuggest(base + ' 同音字', 3000)
-      ]);
-      results3.forEach(function (list) {
-        collectFromList(list, py, charCount, charOrder, charSet);
-      });
-    }
-
-    /* 第四批：韵母兜底（极少见的情况） */
-    if (charOrder.length < 3 && base.length > 2) {
-      var tail = base.slice(-2);
-      var results4 = await Promise.all([
-        baiduSuggest(tail, 3000),
-        baiduSuggest(tail + ' 字', 3000)
-      ]);
-      results4.forEach(function (list) {
-        collectFromList(list, py, charCount, charOrder, charSet);
-      });
-    }
-
-    var orderMap = {};
-    charOrder.forEach(function (ch, i) { orderMap[ch] = i; });
-
-    var candidates = charOrder.slice().sort(function (a, b) {
-      var d = (charCount[b] || 0) - (charCount[a] || 0);
-      if (d !== 0) return d;
-      return orderMap[a] - orderMap[b];
-    });
-
-    return { charCount: charCount, candidates: candidates };
-  }
-
-  /* ==========================================================
-     UI
-  ========================================================== */
-  var inputEl    = document.getElementById('cInput');
-  var statusEl   = document.getElementById('cStatus');
-  var panelEnc   = document.getElementById('cPanelEnc');
-  var encOut     = document.getElementById('cEncOut');
-  var panelDec   = document.getElementById('cPanelDec');
-  var pyOut      = document.getElementById('cPyOut');
-  var panelBest  = document.getElementById('cPanelBest');
-  var bestOut    = document.getElementById('cBestOut');
-  var bestMeta   = document.getElementById('cBestMeta');
-  var panelCards = document.getElementById('cPanelCards');
-  var cardsEl    = document.getElementById('cCards');
-  var btnGuess   = document.getElementById('cBtnGuess');
-  var btnSpeakBest = document.getElementById('cBtnSpeakBest');
-  var btnCopy    = document.getElementById('cBtnCopy');
-
-  function setStatus(t, err) {
-    statusEl.textContent = t || '';
-    statusEl.className = 'c-status' + (err ? ' err' : '');
-  }
-  function hideAll() {
-    [panelEnc, panelDec, panelBest, panelCards].forEach(function (p) { p.hidden = true; });
-  }
-  function parseCipher(v) {
-    var clean = v.replace(/[\s\r\n]+/g, '');
-    var segs = clean.split('.').filter(Boolean);
-    if (!segs.length) return null;
-    return segs.map(function (seg) {
-      return { py: decryptSegment(seg), raw: seg };
-    });
-  }
-
-  var currentSyllables = null;
-  var busy = false;
-
-  /* ==========================================================
-     语音朗读
-  ========================================================== */
-  var synth = null;
-  try {
-    if (window.speechSynthesis) synth = window.speechSynthesis;
-  } catch (e) { synth = null; }
-
-  var allVoices = [];
-  var speakSeq = 0;
-  var speakingBtn = null;
-
-  function loadVoices() {
-    if (!synth) return;
-    try {
-      var v = synth.getVoices();
-      if (v && v.length) allVoices = v;
-    } catch (e) {}
-  }
-
-  if (synth) {
-    loadVoices();
-    try {
-      synth.addEventListener('voiceschanged', loadVoices);
-    } catch (e) {
-      synth.onvoiceschanged = loadVoices;
-    }
-  }
-
-  function pickZhVoice() {
-    if (!allVoices.length) loadVoices();
-    var i, v;
-    for (i = 0; i < allVoices.length; i++) {
-      v = allVoices[i];
-      if (/^zh[-_]?CN/i.test(v.lang || '')) return v;
-    }
-    for (i = 0; i < allVoices.length; i++) {
-      v = allVoices[i];
-      if (/^zh/i.test(v.lang || '')) return v;
-    }
-    for (i = 0; i < allVoices.length; i++) {
-      v = allVoices[i];
-      if (/chinese|中文|普通话|國語|国语/i.test(v.name || '')) return v;
-    }
-    return null;
-  }
-
-  function resetSpeakBtn(btn) {
-    if (!btn) return;
-    btn.classList.remove('is-speaking');
-    if (btn.dataset.origLabel) btn.textContent = btn.dataset.origLabel;
-  }
-
-  function stopSpeak() {
-    speakSeq++;
-    if (speakingBtn) {
-      resetSpeakBtn(speakingBtn);
-      speakingBtn = null;
-    }
-    if (!synth) return;
-    try { synth.cancel(); } catch (e) {}
-  }
-
-  function speakText(text, btn) {
-    if (!text || !String(text).trim()) {
-      setStatus('没有可朗读的内容', true);
-      return;
-    }
-
-    if (btn && btn.classList.contains('is-speaking')) {
-      stopSpeak();
-      setStatus('已停止朗读');
-      return;
-    }
-
-    if (!synth) {
-      setStatus('当前浏览器不支持语音朗读，请换用 Chrome / Edge / Safari 打开', true);
-      return;
-    }
-
-    text = String(text).replace(/\s+/g, ' ').trim();
-
-    stopSpeak();
-    var seq = speakSeq;
-
-    if (btn) {
-      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
-      btn.classList.add('is-speaking');
-      btn.textContent = '■ 停止朗读';
-      speakingBtn = btn;
-    }
-
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    u.rate = 0.9;
-    u.pitch = 1;
-    u.volume = 1;
-
-    var voice = pickZhVoice();
-    if (voice) u.voice = voice;
-
-    u.onend = function () {
-      if (seq !== speakSeq) return;
-      if (speakingBtn) {
-        resetSpeakBtn(speakingBtn);
-        speakingBtn = null;
-      }
-      setStatus('朗读结束');
-    };
-    u.onerror = function (e) {
-      if (seq !== speakSeq) return;
-      if (speakingBtn) {
-        resetSpeakBtn(speakingBtn);
-        speakingBtn = null;
-      }
-      var msg = (e && e.error) || '';
-      if (/cancel|interrupt/i.test(msg)) return;
-      setStatus('朗读失败：' + (msg || '浏览器未提供可用的中文语音'), true);
-    };
-
-    try {
-      synth.speak(u);
-      setStatus('正在朗读…（再点一次可停止）');
-    } catch (e) {
-      resetSpeakBtn(btn);
-      speakingBtn = null;
-      setStatus('朗读失败：' + (e && e.message ? e.message : '未知错误'), true);
-    }
-  }
-
-  if (btnSpeakBest) {
-    btnSpeakBest.dataset.origLabel = btnSpeakBest.textContent;
-    btnSpeakBest.addEventListener('click', function () {
-      var t = (bestOut.textContent || '').replace(/□/g, ' ');
-      speakText(t, btnSpeakBest);
-    });
-  }
-
-  /* ==========================================================
-     一键复制
-  ========================================================== */
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-9999px';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, ta.value.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copyText(text, btn) {
-    var origLabel = btn.dataset.origLabel || btn.textContent;
-
-    function showOk() {
-      btn.classList.add('copied');
-      btn.textContent = '✓ 已复制';
-      setStatus('密文已复制到剪贴板');
-      setTimeout(function () {
-        btn.classList.remove('copied');
-        btn.textContent = origLabel;
-      }, 1600);
-    }
-    function showFail() {
-      setStatus('复制失败，请长按密文手动复制', true);
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(showOk, function () {
-        if (fallbackCopy(text)) showOk(); else showFail();
-      });
-    } else {
-      if (fallbackCopy(text)) showOk(); else showFail();
-    }
-  }
-
-  if (btnCopy) {
-    btnCopy.dataset.origLabel = btnCopy.textContent;
-    btnCopy.addEventListener('click', function () {
-      var text = (encOut.textContent || '').trim();
-      if (!text) { setStatus('没有可复制的内容', true); return; }
-      copyText(text, btnCopy);
-    });
-  }
-
-  /* ==========================================================
-     按钮行为
-  ========================================================== */
-
-  /* 加密 */
-  document.getElementById('cBtnEnc').addEventListener('click', function () {
-    var v = inputEl.value;
-    if (!v.trim()) { hideAll(); setStatus(''); return; }
-    var cipher = encryptText(v);
-    hideAll();
-    if (!cipher) { setStatus('没有可加密的汉字', true); return; }
-    panelEnc.hidden = false;
-    encOut.textContent = cipher;
-    setStatus('密文长度 ' + cipher.length + ' · 可点「一键复制」');
-  });
-
-  /* 解密 */
-  document.getElementById('cBtnDec').addEventListener('click', function () {
-    var v = inputEl.value;
-    if (!v.trim()) { hideAll(); setStatus(''); return; }
-    var list = parseCipher(v);
-    if (!list) { hideAll(); setStatus('没有有效密文', true); return; }
-
-    currentSyllables = list;
-    hideAll();
-    panelDec.hidden = false;
-    pyOut.textContent = currentSyllables.map(function (s) { return s.py; }).join(' ');
-    setStatus('已解出 ' + currentSyllables.length + ' 个音节，点「搜字猜句」开始');
-  });
-
-  /* 搜字猜句 */
-  btnGuess.addEventListener('click', async function () {
-    if (busy) return;
-
-    stopSpeak();
-
-    if (!currentSyllables || !currentSyllables.length) {
-      var v = inputEl.value.trim();
-      if (!v) { setStatus('请先输入密文或点击解密', true); return; }
-      var list = parseCipher(v);
-      if (!list) { setStatus('没有有效密文', true); return; }
-      currentSyllables = list;
-    }
-
-    var valid = currentSyllables.filter(function (s) { return s.py !== '?'; });
-    if (!valid.length) { setStatus('没有有效音节', true); return; }
-
-    busy = true;
-    btnGuess.disabled = true;
-    hideAll();
-    panelCards.hidden = false;
-    cardsEl.innerHTML = '';
-    setStatus('开始搜字…共 ' + valid.length + ' 个音节');
-
-    var cardMap = {};
-    valid.forEach(function (s, i) {
-      var card = document.createElement('div');
-      card.className = 'c-card';
-      var head = document.createElement('div');
-      head.className = 'c-card-head';
-      head.innerHTML = '<span class="c-py">#' + (i + 1) + ' ' + s.py + '</span>'
-        + '<span class="c-state">搜索中…</span>';
-      card.appendChild(head);
-      var words = document.createElement('div');
-      words.className = 'c-words';
-      words.innerHTML = '<span class="c-empty">等待返回…</span>';
-      card.appendChild(words);
-      cardsEl.appendChild(card);
-      cardMap[i] = { card: card, head: head, words: words };
-    });
-
-    var enriched = new Array(valid.length);
-    var doneCount = 0;
-    var finished = false;
-
-    function finish(list) {
-      if (finished) return;
-      finished = true;
-      var data = list.filter(Boolean);
-      if (!data.length) {
-        setStatus('所有音节都没有搜到候选字，请检查网络后重试', true);
-        busy = false;
-        btnGuess.disabled = false;
-        return;
-      }
-
-      var totalChars = 0;
-      data.forEach(function (s) { totalChars += s.candidates.length; });
-
-      var chosen = data.map(function (s) {
-        return s.candidates.length ? s.candidates[0] : '□';
-      });
-
-      panelBest.hidden = false;
-      bestOut.textContent = chosen.join('');
-      bestMeta.textContent = '共 ' + data.length + ' 个音节 · 收得 ' + totalChars + ' 个候选字 · 每个音节取词频最高的字 · 可点下方修正';
-
-      renderCards(data, chosen);
-      panelCards.hidden = false;
-      setStatus('完成！点候选字可修正 · 也可点「朗读还原句子」');
-      busy = false;
-      btnGuess.disabled = false;
-    }
-
-    for (var i = 0; i < valid.length; i++) {
-      (function (idx2) {
-        var s = valid[idx2];
-        var ui = cardMap[idx2];
-        searchSyllable(s.py).then(function (res) {
-          enriched[idx2] = {
-            py: s.py,
-            charCount: res.charCount,
-            candidates: res.candidates
-          };
-          ui.head.querySelector('.c-state').textContent =
-            res.candidates.length + ' 个同音字';
-          ui.words.innerHTML = '';
-          if (!res.candidates.length) {
-            var em = document.createElement('span');
-            em.className = 'c-empty';
-            em.textContent = '没搜到同音字';
-            ui.words.appendChild(em);
-          } else {
-            res.candidates.slice(0, 30).forEach(function (ch, k) {
-              var c = document.createElement('span');
-              c.className = 'c-cand';
-              c.style.setProperty('--i', k);
-              c.innerHTML = ch + '<span class="cnt">' + (res.charCount[ch] || 0) + '</span>';
-              ui.words.appendChild(c);
-            });
-          }
-          doneCount++;
-          if (doneCount === valid.length) finish(enriched);
-        }).catch(function () {
-          enriched[idx2] = { py: s.py, charCount: {}, candidates: [] };
-          ui.head.querySelector('.c-state').textContent = '搜索失败';
-          ui.words.innerHTML = '<span class="c-empty">网络错误</span>';
-          doneCount++;
-          if (doneCount === valid.length) finish(enriched);
-        });
-      })(i);
-      if (i < valid.length - 1) {
-        await new Promise(function (r) { setTimeout(r, 120); });
-      }
-    }
-  });
-
-  function renderCards(searchData, chosen) {
-    cardsEl.innerHTML = '';
-    var activeArr = chosen.slice();
-
-    searchData.forEach(function (s, i) {
-      var card = document.createElement('div');
-      card.className = 'c-card';
-      var head = document.createElement('div');
-      head.className = 'c-card-head';
-      head.innerHTML = '<span class="c-py">#' + (i + 1) + ' ' + s.py + '</span>'
-        + '<span class="c-state">当前：' + activeArr[i] + '</span>';
-      card.appendChild(head);
-
-      var words = document.createElement('div');
-      words.className = 'c-words';
-      if (!s.candidates.length) {
-        var em = document.createElement('span');
-        em.className = 'c-empty';
-        em.textContent = '无候选';
-        words.appendChild(em);
-      } else {
-        s.candidates.slice(0, 40).forEach(function (ch, k) {
-          var c = document.createElement('span');
-          c.className = 'c-cand' + (ch === activeArr[i] ? ' active' : '');
-          c.style.setProperty('--i', k);
-          c.innerHTML = ch + '<span class="cnt">' + (s.charCount[ch] || 0) + '</span>';
-          c.addEventListener('click', function () {
-            activeArr[i] = ch;
-            bestOut.textContent = activeArr.join('');
-            words.querySelectorAll('.c-cand').forEach(function (x) { x.classList.remove('active'); });
-            c.classList.add('active');
-            head.querySelector('.c-state').textContent = '当前：' + ch;
-          });
-          words.appendChild(c);
-        });
-      }
-      card.appendChild(words);
-      cardsEl.appendChild(card);
-    });
-  }
-
-  function clearAll() {
-    stopSpeak();
-    inputEl.value = '';
-    currentSyllables = null;
-    hideAll();
-    setStatus('');
-    inputEl.focus();
-  }
-
-  document.getElementById('cBtnClr').addEventListener('click', clearAll);
-  document.getElementById('cipherTopClear').addEventListener('click', clearAll);
-
-  window.addEventListener('hashchange', function () { stopSpeak(); });
-  window.addEventListener('pagehide', function () { stopSpeak(); });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stopSpeak();
-  });
-
 })();
 </script>
 
