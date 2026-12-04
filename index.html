@@ -88,6 +88,8 @@
     transition:color .2s ease, border-color .2s ease, transform .2s ease}
   .tabs a:hover{color:var(--ink);transform:translateY(-1px)}
   .tabs a.active{color:var(--teal);border-color:var(--teal)}
+  .tabs a.tabs-archive{color:var(--red);font-weight:700}
+  .tabs a.tabs-archive:hover{color:var(--red);border-color:var(--red)}
 
   .hero{padding:56px 0 68px}
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -366,8 +368,8 @@
     background:var(--red-tint);border:1px dashed rgba(138,58,44,.55);
   }
 
-  /* ===== 陈冲势力 ===== */
-  .faction-grid{display:grid;gap:14px}
+  /* ===== 陈冲势力 / 档案 ===== */
+  .faction-grid{display:grid;gap:16px}
   .faction-card{
     position:relative;padding:24px 26px;
     border:1px solid var(--line);border-left:3px solid var(--red);
@@ -395,6 +397,7 @@
   .faction-card p{
     font-size:13.8px;color:var(--ink-dim);line-height:1.9;
   }
+  .faction-card p + p{margin-top:10px}
   .faction-card .dossier{margin-top:16px}
 
   .virus-box{
@@ -451,6 +454,63 @@
     font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;
     color:var(--teal);background:var(--teal-tint);
     border:1px dashed var(--teal);
+  }
+  .skill-tag.warn{
+    color:var(--red);background:var(--red-tint);border-color:rgba(138,58,44,.55);
+  }
+
+  .survive-list{display:grid;gap:10px;margin-top:14px}
+  .sv-item{
+    padding:14px 16px;border-radius:8px;
+    background:rgba(255,255,255,.42);
+    border:1px solid var(--line-soft);
+    border-left:3px solid var(--teal);
+  }
+  .sv-tag{
+    display:inline-block;margin-bottom:7px;
+    font-size:11px;font-weight:700;letter-spacing:.12em;
+    color:var(--teal);background:var(--teal-tint);
+    border:1px dashed var(--teal);border-radius:4px;padding:1px 9px;
+  }
+  .sv-item p{font-size:13.4px;color:var(--ink-dim);line-height:1.9}
+  .sv-item p b{color:var(--ink);font-weight:700}
+
+  /* 档案入口（官网底部） */
+  .archive-door{
+    margin-top:14px;padding:26px 28px;border-radius:12px;
+    border:1px solid var(--line);background:var(--paper-soft);
+    display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    position:relative;overflow:hidden;
+  }
+  .archive-door::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(135deg, rgba(138,58,44,.045) 0 12px, transparent 12px 24px);
+  }
+  .archive-door > *{position:relative;z-index:1}
+  .archive-door h3{
+    font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:8px;
+  }
+  .archive-door p{font-size:13.6px;color:var(--ink-dim);line-height:1.9;max-width:520px}
+
+  /* ===== 档案视图 ===== */
+  .archive-view{min-height:100vh;display:flex;flex-direction:column}
+  .archive-main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:34px 24px 72px}
+
+  .archive-intro{margin-bottom:30px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+  .ar-kicker{
+    display:block;font-size:10.5px;font-weight:700;letter-spacing:.26em;
+    color:var(--ink-faint);margin-bottom:8px;
+  }
+  .archive-intro h1{
+    font-family:var(--serif);font-size:clamp(26px,5vw,34px);font-weight:900;
+    letter-spacing:.06em;line-height:1.35;
+  }
+  .archive-intro p{
+    margin-top:12px;font-size:14px;color:var(--ink-dim);line-height:1.95;max-width:560px;
+  }
+  .ar-meta{
+    display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;
+    font-size:12px;color:var(--ink-faint);letter-spacing:.04em;
   }
 
   .fire{display:flex;gap:20px;align-items:center;margin-top:20px;padding:24px 28px;
@@ -624,6 +684,10 @@
     .poster-foot{align-items:flex-start}
     .poster-note{text-align:left;max-width:none}
     .dossier dt{width:66px}
+
+    .archive-main{padding:24px 18px 56px}
+    .archive-door{padding:22px 20px}
+    .archive-door .btn{width:100%}
   }
   @media (max-width:420px){
     .wrap{padding:0 18px}
@@ -662,7 +726,7 @@
         <a href="#members">队员</a>
         <a href="#blacklist">黑名单</a>
         <a href="#wanted">通缉令</a>
-        <a href="#chenchong">陈冲势力</a>
+        <a href="#/archive" class="tabs-archive">档案</a>
         <a href="#exam">考核</a>
         <a href="#custom">习俗</a>
         <a href="#balance">圆方</a>
@@ -685,6 +749,7 @@
           <div class="hero-actions">
             <button class="btn btn-primary" data-open-quiz>开始入队考核</button>
             <a class="btn btn-ghost" href="#creed">了解团队理念</a>
+            <button class="btn btn-ghost" style="color:var(--red);border-color:var(--red)" data-open-archive>进入档案室</button>
           </div>
           <dl class="ledger-mini">
             <div><dt>创立</dt><dd>2015</dd></div>
@@ -894,6 +959,7 @@
             <div><dt>代号</dt><dd class="big">坏人</dd></div>
             <div><dt>性别</dt><dd>女</dd></div>
             <div><dt>外貌</dt><dd>戴眼镜 · 身高与队长相仿</dd></div>
+            <div><dt>势力归属</dt><dd class="danger">陈冲势力一员大将</dd></div>
             <div><dt>常出没地</dt><dd>学校操场 · 上午第二节课下后、周一三五下午最后一节课后可能出现</dd></div>
             <div><dt>状态</dt><dd class="danger">在逃</dd></div>
             <div><dt>档案编号</dt><dd>BD-W-0001</dd></div>
@@ -921,84 +987,36 @@
         通缉令与黑名单并列保存：黑名单是"已经处理完的人"，通缉令是"还没处理完的人"。
         档案一旦建立，不因时间而撤销。
       </p>
-    </div>
-  </section>
 
-  <section class="section" id="chenchong">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>陈冲势力</h2>
+      <div class="sec-head" style="margin-top:46px">
+        <h2>执念</h2>
         <p class="sec-desc">
-          有些东西，大小地球队发现了，但不会做出任何干预。陈冲势力是第一个——
-          它就在学校里，公开存在，记录在案。我们不碰它，只把它写下来。
+          大小地球队还有几桩一直放在心上、没有彻底了结的事，一并记在这里。
         </p>
       </div>
 
-      <div class="faction-grid">
-
-        <article class="faction-card">
-          <span class="fc-kicker">档案 · 001 · 首领</span>
-          <h3 class="fc-name">陈冲</h3>
-          <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
-          <dl class="dossier">
-            <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
-            <div><dt>势力范围</dt><dd>全校师生</dd></div>
-            <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体</dd></div>
-            <div><dt>队方态度</dt><dd>发现 · 不予干预</dd></div>
-          </dl>
-        </article>
-
-        <article class="faction-card">
-          <span class="fc-kicker">物证 · 陈冲病毒</span>
-          <h3>藏在 U 盘里的东西</h3>
-          <p>
-            病毒由陈冲研制，装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
-            "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
-          </p>
-          <div class="virus-box">
-            <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
-            <div class="virus-screen">
-              <div class="virus-taskbar">
-                <span class="vt-start">⊞</span>
-                <span class="vt-gap"></span>
-                <span class="vt-virus">陈冲（F：）</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="faction-card">
-          <span class="fc-kicker">例外 · 001 · 免疫者</span>
-          <h3 class="fc-name">7 班语文老师</h3>
-          <p class="fc-sub">全校唯一一个没有加入陈冲势力的人</p>
-          <dl class="dossier">
-            <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
-            <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
-            <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
-          </dl>
-          <p class="curse">
-            因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
-            门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
-          </p>
-          <div class="skill-tags">
-            <span class="skill-tag">闭眼看天花板</span>
-            <span class="skill-tag">以及其他未被记录的技能</span>
-          </div>
-        </article>
-
-        <div class="panel">
-          <h3 style="color:var(--teal)">继续调查</h3>
-          <p>
-            队长与杨星祺会继续调查陈冲势力。调查归调查，干预归干预——
-            大小地球队暂时不打算做后者。
-          </p>
+      <div class="rules">
+        <div class="rule">
+          <span class="n">1</span>
+          <span class="t">
+            我的世界联机
+            <span class="skill-tag" style="margin-left:8px">已完成</span>
+          </span>
         </div>
-
+        <div class="rule">
+          <span class="n">2</span>
+          <span class="t">
+            抓住通缉令上的"坏人"
+            <span class="skill-tag warn" style="margin-left:8px">未完成</span>
+          </span>
+        </div>
       </div>
 
-      <p class="wanted-note">
-        另：通缉令上代号"坏人"的嫌疑人，经查为陈冲势力成员，档案 BD-W-0001 与本档案合并保存。
-      </p>
+      <div class="step active" style="margin-top:14px">
+        <span class="num">大</span>
+        <h3>大执念</h3>
+        <p>看到火柴人 alanbreck 的 AVA3 大结局。</p>
+      </div>
     </div>
   </section>
 
@@ -1115,6 +1133,18 @@
           有人管理、有人同意、例外可讨论。四大规则能延续至今，靠的不是绝对执行，而是"原则不变、裁量可动"。
         </p>
       </div>
+
+      <div class="archive-door">
+        <div>
+          <span class="fc-kicker">内部资料 · 队内公开</span>
+          <h3>大小地球档案室</h3>
+          <p>
+            陈冲势力、陈冲病毒、免疫者、摸鱼大王与孤军大金金——所有调查记录都已转入档案室，
+            不再陈列于官网主页。档案按编号归档，队方态度：发现，不干预。
+          </p>
+        </div>
+        <button class="btn btn-ghost" data-open-archive>进入档案室</button>
+      </div>
     </div>
   </section>
 
@@ -1123,9 +1153,226 @@
       <svg viewBox="162 135 930 930" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink">
         <use href="#bd-mark" xlink:href="#bd-mark"/>
       </svg>
-      <p class="f-meta">创立于 2015 · 官网版本 3.2</p>
+      <p class="f-meta">创立于 2015 · 官网版本 3.3</p>
     </div>
   </footer>
+</div>
+
+<!-- ============================================================
+     档案室（分支界面）
+============================================================ -->
+<div class="archive-view" id="archiveView" hidden>
+  <header class="quiz-top">
+    <button class="icon-btn" id="archiveBackBtn">← 返回官网</button>
+    <div class="q-title">大小地球档案室</div>
+    <button class="icon-btn" id="archiveTopBtn">回到顶部</button>
+  </header>
+
+  <main class="archive-main">
+    <div class="archive-intro">
+      <span class="ar-kicker">ARCHIVE · 内部资料 · 队内公开</span>
+      <h1>大小地球档案室</h1>
+      <p>
+        这里保存的是大小地球队发现、记录，但不做干预的东西。
+        档案按编号归档，编号不因时间而撤销。以下内容不在官网主页陈列。
+      </p>
+      <div class="ar-meta">
+        <span>已归档 6 份</span>
+        <span>调查仍在继续</span>
+        <span>队方态度：发现 · 不予干预</span>
+      </div>
+    </div>
+
+    <div class="faction-grid">
+
+      <!-- 001 陈冲 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 001 · 首领</span>
+        <h3 class="fc-name">陈冲</h3>
+        <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
+        <dl class="dossier">
+          <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
+          <div><dt>势力范围</dt><dd>大部分师生（目前调查到的学校里最大的组织）</dd></div>
+          <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体 · 可继续传播</dd></div>
+          <div><dt>技能评级</dt><dd class="danger">SS（势力覆盖面极大，但存在明确克制：对语文老师完全失效）</dd></div>
+          <div><dt>队方态度</dt><dd>发现 · 不予干预</dd></div>
+        </dl>
+        <p class="curse">
+          需要说明的是：陈冲势力并不是"全校师生"。按目前的调查，它覆盖的是<b>大部分师生</b>——
+          但已经确认，这是学校内部目前调查到的最大的组织。剩下那一小部分，构成了这份档案的后半部分。
+        </p>
+      </article>
+
+      <!-- 002 陈冲病毒 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 002 · 物证</span>
+        <h3 class="fc-name" style="font-size:clamp(20px,4vw,24px)">陈冲病毒</h3>
+        <p class="fc-sub">载体：U 盘 · 性质：电脑病毒 · 可继续传播</p>
+        <p>
+          病毒由陈冲研制，最初装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
+          "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
+        </p>
+        <p>
+          更麻烦的是：它不只是一枚电脑病毒。陈冲病毒具备<b>继续传播</b>的能力——
+          这也正是陈冲势力能长到"大部分师生"这个规模的直接原因。
+        </p>
+        <p>
+          病毒发作时，电脑画面上还会出现老虎、骷髅等奇怪的生物，具体成因不明。
+          而对人而言，它的效果更直接：只要被这枚病毒感染，附近的人就会被逐渐<b>同化</b>，
+          变成陈冲势力的一员，也就是档案里记录的"傀儡"。
+        </p>
+        <div class="virus-box">
+          <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
+          <div class="virus-screen">
+            <div class="virus-taskbar">
+              <span class="vt-start">⊞</span>
+              <span class="vt-gap"></span>
+              <span class="vt-virus">陈冲（F：）</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag warn">U 盘植入</span>
+          <span class="skill-tag warn">持续驻留 · 关不掉</span>
+          <span class="skill-tag warn">可继续传播</span>
+        </div>
+      </article>
+
+      <!-- 003 7班语文老师 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 003 · 例外</span>
+        <h3 class="fc-name">7 班语文老师</h3>
+        <p class="fc-sub">天生免疫陈冲病毒 · 拒绝加入陈冲势力</p>
+        <dl class="dossier">
+          <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
+          <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
+          <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
+          <div><dt>技能评级</dt><dd class="danger">S（免疫+诅咒双重特性，优势明显，但"关不掉"同样会在非对抗场景中反噬自身）</dd></div>
+          <div><dt>联合</dt><dd>曾与龙哥联合出手</dd></div>
+        </dl>
+        <p class="curse">
+          因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
+          门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
+        </p>
+        <p>
+          据档案记录，语文老师曾与龙哥联合出手一次。龙哥用讲故事的方式把在场所有人的时间拖住，
+          语文老师则本来就关不掉任何东西——陈冲那边也没能把她关进任何一处。
+          那天陈冲势力没有完成推进，具体过程不详。
+        </p>
+        <div class="skill-tags">
+          <span class="skill-tag">免疫陈冲病毒</span>
+          <span class="skill-tag">闭眼看天花板</span>
+          <span class="skill-tag">以及其他未被记录的技能</span>
+        </div>
+      </article>
+
+      <!-- 004 李文良 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 004 · 特别记录</span>
+        <h3 class="fc-name">李文良</h3>
+        <p class="fc-sub">已知唯一能够消灭陈冲病毒的存在</p>
+        <dl class="dossier">
+          <div><dt>能力</dt><dd class="danger">消灭陈冲病毒</dd></div>
+          <div><dt>对比</dt><dd>语文老师是免疫，李文良是消灭</dd></div>
+          <div><dt>技能评级</dt><dd class="danger">SS+（目前已知技能等级高于语文老师）</dd></div>
+        </dl>
+        <p>
+          语文老师的技能是天生免疫，病毒对她无效，但病毒本身依然存在、依然能继续传播。
+          李文良不一样：他的技能不是单纯的免疫，而是能够直接<b>消灭</b>陈冲病毒本身。
+          正因为这一点，队里专门为他新立了一份档案记录。
+        </p>
+        <div class="skill-tags">
+          <span class="skill-tag">消灭陈冲病毒</span>
+        </div>
+      </article>
+
+      <!-- 005 龙哥 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 005 · 摸鱼大王</span>
+        <h3 class="fc-name">龙哥</h3>
+        <p class="fc-sub">摸鱼大王 · 陈冲势力推进速度的主要障碍之一</p>
+        <dl class="dossier">
+          <div><dt>称号</dt><dd>摸鱼大王</dd></div>
+          <div><dt>惯用手段</dt><dd>讲故事 · 以各种形式拖延时间</dd></div>
+          <div><dt>联合</dt><dd>曾与 7 班语文老师联合出手</dd></div>
+          <div><dt>技能评级</dt><dd class="danger">A（拖延效果显著，胜在稳定；独自对抗陈冲势力推进力度有限，更适合联合作战）</dd></div>
+          <div><dt>队方态度</dt><dd>不招募 · 不干预</dd></div>
+        </dl>
+        <p>
+          龙哥经常以各种形式摸鱼：聊天、走神、临时起意讲一个很长很长的故事。
+          被拖住的往往不只是一个人，而是整间教室的时间。
+        </p>
+        <p>
+          这套本事在平时叫摸鱼，在对上陈冲势力的时候却是最有效的抵抗——
+          陈冲病毒靠传播推进，而龙哥擅长让一切停在原地。
+        </p>
+        <div class="skill-tags">
+          <span class="skill-tag">讲故事拖时间</span>
+          <span class="skill-tag">各种形式摸鱼</span>
+          <span class="skill-tag">与语文老师联合出手</span>
+        </div>
+      </article>
+
+      <!-- 006 大金金 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 006 · 孤军</span>
+        <h3 class="fc-name">大金金</h3>
+        <p class="fc-sub">目前公认最有可能打败陈冲势力的人</p>
+        <dl class="dossier">
+          <div><dt>阵营</dt><dd>孤军奋战</dd></div>
+          <div><dt>技能评级</dt><dd class="danger">SSS</dd></div>
+          <div><dt>影响范围</dt><dd>与她有关系的一切人</dd></div>
+          <div><dt>队方评估</dt><dd>不接触 · 不干预</dd></div>
+        </dl>
+        <p class="curse">
+          技能：<b>和她有关系的人基本上大大小小都有点大病</b>。
+          朋友、学生、邻居、邻居的朋友、邻居的邻居——但凡和她扯上关系，多少都会有点问题。
+        </p>
+        <p>
+          这也是她孤军奋战的原因：陈冲势力不敢靠近她，普通人也不太敢。
+          大金金至今不属于任何一方，也至今没有被任何一方收编。
+        </p>
+      </article>
+
+      <!-- 007 幸存者记录 -->
+      <article class="faction-card">
+        <span class="fc-kicker">档案 · 007 · 幸存者记录</span>
+        <h3 class="fc-name" style="font-size:clamp(20px,4vw,24px)">大笑</h3>
+        <p class="fc-sub">被陈冲病毒感染的人会成为陈冲势力的一员，也就是"傀儡"。</p>
+        <p>档案里记下了三种没有变成傀儡的情况：</p>
+        <div class="survive-list">
+          <div class="sv-item">
+            <span class="sv-tag">天生免疫</span>
+            <p><b>7 班语文老师</b>：陈冲病毒对她完全无效，这也是她至今没有被收编的直接原因。</p>
+          </div>
+          <div class="sv-item">
+            <span class="sv-tag">直接消灭</span>
+            <p><b>李文良</b>：不止是不被感染，而是能把陈冲病毒本身消灭掉，是目前已知等级最高的对抗手段。</p>
+          </div>
+          <div class="sv-item">
+            <span class="sv-tag">成功逃脱</span>
+            <p><b>队长与杨星祺</b>：两人曾被卷进感染路径，通过大笑的手段逃过一劫，没有变成傀儡。</p>
+          </div>
+        </div>
+        <p>
+          大笑的具体作用机制尚未查明。档案只确认了一件事：它确实管用。
+        </p>
+      </article>
+
+      <!-- 调查状态 -->
+      <div class="panel">
+        <h3 style="color:var(--teal)">调查状态</h3>
+        <p>
+          队长与杨星祺会继续调查陈冲势力。调查归调查，干预归干预——
+          大小地球队暂时不打算做后者。
+        </p>
+        <p style="margin-top:10px">
+          另：通缉令上代号"坏人"的嫌疑人，经查为陈冲势力成员，档案 BD-W-0001 与本档案合并保存。
+        </p>
+      </div>
+
+    </div>
+  </main>
 </div>
 
 <div class="quiz-view" id="quizView" hidden>
@@ -1246,8 +1493,9 @@
   var idx = 0;
   var answers = new Array(TOTAL).fill('');
 
-  var siteView   = document.getElementById('siteView');
-  var quizView   = document.getElementById('quizView');
+  var siteView    = document.getElementById('siteView');
+  var quizView    = document.getElementById('quizView');
+  var archiveView = document.getElementById('archiveView');
 
   var quizCard   = document.getElementById('quizCard');
   var doneCard   = document.getElementById('doneCard');
@@ -1268,8 +1516,12 @@
   var overviewGrid = document.getElementById('overviewGrid');
   var overviewClose = document.getElementById('overviewClose');
 
+  var archiveBackBtn = document.getElementById('archiveBackBtn');
+  var archiveTopBtn  = document.getElementById('archiveTopBtn');
+
   var saveTimer = null;
 
+  /* ---------- 草稿 ---------- */
   function loadDraft() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -1366,6 +1618,7 @@
     }
   });
 
+  /* ---------- 总览 ---------- */
   function buildOverview() {
     overviewGrid.innerHTML = '';
     for (var i = 0; i < TOTAL; i++) {
@@ -1409,6 +1662,7 @@
     if (e.target === overviewPanel) closeOverview();
   });
 
+  /* ---------- 答卷导出 ---------- */
   function buildContent() {
     var now = new Date();
     var dateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate())
@@ -1514,13 +1768,18 @@
     window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
   });
 
+  /* ---------- 路由 ---------- */
   var savedScrollY = 0;
   var quizOpen = false;
 
   function openQuiz() {
-    savedScrollY = window.scrollY || 0;
-    if (location.hash === '#/quiz') { route(); return; }
+    if (location.hash === '#/quiz') return;
     location.hash = '#/quiz';
+  }
+
+  function openArchive() {
+    if (location.hash === '#/archive') return;
+    location.hash = '#/archive';
   }
 
   function closeView() {
@@ -1536,10 +1795,17 @@
   function route() {
     var hash = location.hash;
     var isQuiz = (hash === '#/quiz');
+    var isArchive = (hash === '#/archive');
 
-    siteView.hidden = isQuiz;
+    /* 离开官网时记录滚动位置 */
+    if ((isQuiz || isArchive) && siteView.hidden === false) {
+      savedScrollY = window.scrollY || 0;
+    }
+
+    siteView.hidden = isQuiz || isArchive;
     quizView.hidden = !isQuiz;
-    document.body.classList.toggle('is-quiz', isQuiz);
+    archiveView.hidden = !isArchive;
+    document.body.classList.toggle('is-quiz', isQuiz || isArchive);
 
     if (isQuiz) {
       if (!quizOpen) {
@@ -1549,6 +1815,11 @@
       }
       quizOpen = true;
       render();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else if (isArchive) {
+      quizOpen = false;
+      overviewPanel.hidden = true;
+      document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'auto' });
     } else {
       quizOpen = false;
@@ -1561,12 +1832,22 @@
     btn.addEventListener('click', openQuiz);
   });
 
+  document.querySelectorAll('[data-open-archive]').forEach(function (btn) {
+    btn.addEventListener('click', openArchive);
+  });
+
   backBtn.addEventListener('click', closeView);
   backHomeBtn.addEventListener('click', closeView);
+  archiveBackBtn.addEventListener('click', closeView);
+
+  archiveTopBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  });
 
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
 
+  /* ---------- 导航高亮 ---------- */
   (function navHighlight() {
     var links = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
     var sections = [];
@@ -1595,6 +1876,7 @@
     update();
   })();
 
+  /* ---------- 导航阴影 ---------- */
   (function navShadow() {
     var navEl = document.querySelector('.nav');
     if (!navEl) return;
@@ -1605,11 +1887,12 @@
     onScroll();
   })();
 
+  /* ---------- 滚动渐显 ---------- */
   (function revealOnScroll() {
     var root = document.getElementById('siteView');
     if (!root) return;
 
-    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row,.bl-item,.poster,.faction-card,.wanted-note';
+    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row,.bl-item,.poster,.wanted-note,.archive-door';
     var els = Array.prototype.slice.call(root.querySelectorAll(sel));
     if (!els.length) return;
 
@@ -1646,7 +1929,7 @@
     els.forEach(function (el) { io.observe(el); });
   })();
 
-  /* ---- 黑名单：查看原因 ---- */
+  /* ---------- 黑名单：查看原因 ---------- */
   (function blacklistReason() {
     var btn = document.getElementById('blReasonBtn');
     var box = document.getElementById('blReason');
