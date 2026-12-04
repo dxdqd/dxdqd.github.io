@@ -88,8 +88,6 @@
     transition:color .2s ease, border-color .2s ease, transform .2s ease}
   .tabs a:hover{color:var(--ink);transform:translateY(-1px)}
   .tabs a.active{color:var(--teal);border-color:var(--teal)}
-  .tabs a.tabs-archive{color:var(--red);font-weight:700}
-  .tabs a.tabs-archive:hover{color:var(--red);border-color:var(--red)}
 
   .hero{padding:56px 0 68px}
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -726,11 +724,12 @@
         <a href="#members">队员</a>
         <a href="#blacklist">黑名单</a>
         <a href="#wanted">通缉令</a>
-        <a href="#/archive" class="tabs-archive">档案</a>
+        <a href="#archiveDoor">档案</a>
         <a href="#exam">考核</a>
         <a href="#custom">习俗</a>
         <a href="#balance">圆方</a>
       </nav>
+      <button class="btn btn-ghost btn-sm" data-open-archive>档案室</button>
       <button class="btn btn-primary btn-sm" data-open-quiz>开始考核</button>
     </div>
   </header>
@@ -988,35 +987,18 @@
         档案一旦建立，不因时间而撤销。
       </p>
 
-      <div class="sec-head" style="margin-top:46px">
-        <h2>执念</h2>
-        <p class="sec-desc">
-          大小地球队还有几桩一直放在心上、没有彻底了结的事，一并记在这里。
-        </p>
+      <div class="archive-door" id="archiveDoor">
+        <div>
+          <span class="fc-kicker">内部资料 · 队内公开</span>
+          <h3>大小地球档案室</h3>
+          <p>
+            陈冲势力、陈冲病毒、免疫者、摸鱼大王与孤军大金金——所有调查记录都已转入档案室，
+            不再陈列于官网主页。档案按编号归档，队方态度：发现，不干预。
+          </p>
+        </div>
+        <button class="btn btn-ghost" data-open-archive>进入档案室</button>
       </div>
 
-      <div class="rules">
-        <div class="rule">
-          <span class="n">1</span>
-          <span class="t">
-            我的世界联机
-            <span class="skill-tag" style="margin-left:8px">已完成</span>
-          </span>
-        </div>
-        <div class="rule">
-          <span class="n">2</span>
-          <span class="t">
-            抓住通缉令上的"坏人"
-            <span class="skill-tag warn" style="margin-left:8px">未完成</span>
-          </span>
-        </div>
-      </div>
-
-      <div class="step active" style="margin-top:14px">
-        <span class="num">大</span>
-        <h3>大执念</h3>
-        <p>看到火柴人 alanbreck 的 AVA3 大结局。</p>
-      </div>
     </div>
   </section>
 
@@ -1134,17 +1116,6 @@
         </p>
       </div>
 
-      <div class="archive-door">
-        <div>
-          <span class="fc-kicker">内部资料 · 队内公开</span>
-          <h3>大小地球档案室</h3>
-          <p>
-            陈冲势力、陈冲病毒、免疫者、摸鱼大王与孤军大金金——所有调查记录都已转入档案室，
-            不再陈列于官网主页。档案按编号归档，队方态度：发现，不干预。
-          </p>
-        </div>
-        <button class="btn btn-ghost" data-open-archive>进入档案室</button>
-      </div>
     </div>
   </section>
 
