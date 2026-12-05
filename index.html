@@ -88,8 +88,6 @@
     transition:color .2s ease, border-color .2s ease, transform .2s ease}
   .tabs a:hover{color:var(--ink);transform:translateY(-1px)}
   .tabs a.active{color:var(--teal);border-color:var(--teal)}
-    html{scroll-padding-top:76px}
-  section[id],#archiveDoor{scroll-margin-top:76px}
 
   .hero{padding:56px 0 68px}
   .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -368,8 +366,8 @@
     background:var(--red-tint);border:1px dashed rgba(138,58,44,.55);
   }
 
-  /* ===== 陈冲势力 / 档案 ===== */
-  .faction-grid{display:grid;gap:16px}
+  /* ===== 陈冲势力 ===== */
+  .faction-grid{display:grid;gap:14px}
   .faction-card{
     position:relative;padding:24px 26px;
     border:1px solid var(--line);border-left:3px solid var(--red);
@@ -381,10 +379,8 @@
   }
   .faction-card > *{position:relative;z-index:1}
   .fc-kicker{
-    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.2em;
-    color:var(--ink-faint);margin-bottom:10px;
-    padding:2px 9px;border:1px dashed var(--line);border-radius:3px;
-    background:rgba(43,36,29,.035);
+    display:block;font-size:10.5px;font-weight:700;letter-spacing:.24em;
+    color:var(--ink-faint);margin-bottom:6px;
   }
   .faction-card h3{
     font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:9px;
@@ -399,7 +395,6 @@
   .faction-card p{
     font-size:13.8px;color:var(--ink-dim);line-height:1.9;
   }
-  .faction-card p + p{margin-top:10px}
   .faction-card .dossier{margin-top:16px}
 
   .virus-box{
@@ -451,88 +446,12 @@
   }
   .faction-card .curse b{color:var(--red);font-weight:700}
 
-  .survive-list{display:grid;gap:10px;margin-top:14px}
-  .sv-item{
-    padding:14px 16px;border-radius:8px;
-    background:rgba(255,255,255,.42);
-    border:1px solid var(--line-soft);
-    border-left:3px solid var(--teal);
-  }
-  .sv-tag{
-    display:inline-block;margin-bottom:7px;
-    font-size:11px;font-weight:700;letter-spacing:.12em;
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .skill-tag{
+    font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;
     color:var(--teal);background:var(--teal-tint);
-    border:1px dashed var(--teal);border-radius:4px;padding:1px 9px;
+    border:1px dashed var(--teal);
   }
-  .sv-item p{font-size:13.4px;color:var(--ink-dim);line-height:1.9}
-  .sv-item p b{color:var(--ink);font-weight:700}
-
-  /* 档案入口（官网底部） */
-  .archive-preview{margin-top:26px}
-  .archive-preview-head{margin-bottom:14px}
-  .archive-preview-head h3{font-family:var(--serif);font-size:clamp(21px,3vw,27px);font-weight:700;line-height:1.5}
-  .archive-preview .faction-card{max-width:100%}
-  .archive-preview .faction-card .fc-name{font-size:22px}
-  .archive-preview .preview-note{margin-top:12px;font-size:12.5px;color:var(--ink-faint)}
-  .archive-more{margin-top:14px;display:flex;justify-content:flex-start}
-  .archive-more .btn{min-width:190px}
-  .archive-door{
-    margin-top:14px;padding:26px 28px;border-radius:12px;
-    border:1px solid var(--line);background:var(--paper-soft);
-    display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-    position:relative;overflow:hidden;
-  }
-  .archive-door::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(135deg, rgba(138,58,44,.045) 0 12px, transparent 12px 24px);
-  }
-  .archive-door > *{position:relative;z-index:1}
-  .archive-door h3{
-    font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:8px;
-  }
-  .archive-door p{font-size:13.6px;color:var(--ink-dim);line-height:1.9;max-width:520px}
-
-  /* ===== 档案视图 ===== */
-  .archive-view{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
-  .archive-main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:34px 24px 72px;position:relative}
-  .archive-main::before{
-    content:"";position:absolute;left:4px;top:4px;bottom:4px;width:16px;pointer-events:none;
-    background-image:radial-gradient(circle, var(--paper-deep) 3px, transparent 3.4px);
-    background-size:16px 46px;background-repeat:repeat-y;background-position:0 50px;
-    box-shadow:0 0 0 1px var(--line-soft) inset;opacity:.55;
-  }
-  @media (max-width:640px){ .archive-main::before{display:none} }
-
-  /* 档案专属顶栏：与问卷顶栏同底色，只多一道红线 */
-  .archive-top{
-    background:rgba(239,228,203,.92);
-    box-shadow:inset 0 -4px 0 -3px var(--red);
-  }
-
-  .archive-intro{margin-bottom:30px;padding-bottom:22px;border-bottom:1px dashed var(--line);position:relative}
-  .ar-kicker{
-    display:block;font-size:10.5px;font-weight:700;letter-spacing:.26em;
-    color:var(--ink-faint);margin-bottom:8px;
-  }
-  .archive-intro h1{
-    font-family:var(--serif);font-size:clamp(26px,5vw,34px);font-weight:900;
-    letter-spacing:.06em;line-height:1.35;
-  }
-  .archive-intro p{
-    margin-top:12px;font-size:14px;color:var(--ink-dim);line-height:1.95;max-width:560px;
-  }
-  .ar-meta{
-    display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;
-    font-size:12px;color:var(--ink-faint);letter-spacing:.04em;
-  }
-  .archive-stamp{
-    position:absolute;right:4px;top:0;width:78px;height:78px;border-radius:50%;
-    border:3px double var(--red);color:var(--red);
-    display:grid;place-items:center;text-align:center;
-    font-family:var(--serif);font-weight:900;font-size:11px;line-height:1.3;
-    letter-spacing:.06em;transform:rotate(-12deg);opacity:.52;pointer-events:none;
-  }
-  @media (max-width:560px){ .archive-stamp{display:none} }
 
   .fire{display:flex;gap:20px;align-items:center;margin-top:20px;padding:24px 28px;
     border-radius:12px;border:1px solid var(--line);background:var(--paper-soft)}
@@ -617,19 +536,6 @@
     font-size:12px;color:var(--ink-dim)}
   .ov-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
 
-  /* 档案总览 / 导航总览（复用 .overview 全屏面板） */
-  .ar-ov-grid{display:grid;gap:10px;width:100%;max-width:560px;margin:0 auto}
-  .ar-ov-item{
-    display:flex;flex-direction:column;align-items:flex-start;gap:4px;
-    width:100%;text-align:left;padding:14px 18px;border-radius:9px;
-    background:var(--paper-soft);border:1px solid var(--line);cursor:pointer;
-    font-family:var(--sans);transition:border-color .2s ease, transform .12s ease;
-  }
-  .ar-ov-item:hover{border-color:var(--red);transform:translateX(2px)}
-  .ar-ov-item .ar-ov-kicker{font-size:10.5px;letter-spacing:.18em;color:var(--ink-faint)}
-  .ar-ov-item .ar-ov-name{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink)}
-
-  
   .reveal{opacity:0}
   .reveal.in{
     animation:revealIn .72s cubic-bezier(.22,.61,.36,1) both;
@@ -695,7 +601,6 @@
 
   @media (max-width:860px){
     .tabs{display:none}
-    .nav-inner>[data-open-quiz]{order:1}
     .hero-grid{grid-template-columns:1fr;gap:30px}
     .hero-visual{order:-1}
     .emblem{width:min(220px,55vw)}
@@ -719,10 +624,6 @@
     .poster-foot{align-items:flex-start}
     .poster-note{text-align:left;max-width:none}
     .dossier dt{width:66px}
-
-    .archive-main{padding:24px 18px 56px}
-    .archive-door{padding:22px 20px}
-    .archive-door .btn{width:100%}
   }
   @media (max-width:420px){
     .wrap{padding:0 18px}
@@ -761,7 +662,7 @@
         <a href="#members">队员</a>
         <a href="#blacklist">黑名单</a>
         <a href="#wanted">通缉令</a>
-        <a href="#archiveDoor">档案</a>
+        <a href="#chenchong">陈冲势力</a>
         <a href="#exam">考核</a>
         <a href="#custom">习俗</a>
         <a href="#balance">圆方</a>
@@ -783,7 +684,7 @@
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" data-open-quiz>开始入队考核</button>
-            <button class="btn btn-ghost" style="color:#000;border-color:#000" data-open-archive>进入档案室</button>
+            <a class="btn btn-ghost" href="#creed">了解团队理念</a>
           </div>
           <dl class="ledger-mini">
             <div><dt>创立</dt><dd>2015</dd></div>
@@ -993,7 +894,6 @@
             <div><dt>代号</dt><dd class="big">坏人</dd></div>
             <div><dt>性别</dt><dd>女</dd></div>
             <div><dt>外貌</dt><dd>戴眼镜 · 身高与队长相仿</dd></div>
-            <div><dt>势力归属</dt><dd class="danger">陈冲势力一员大将</dd></div>
             <div><dt>常出没地</dt><dd>学校操场 · 上午第二节课下后、周一三五下午最后一节课后可能出现</dd></div>
             <div><dt>状态</dt><dd class="danger">在逃</dd></div>
             <div><dt>档案编号</dt><dd>BD-W-0001</dd></div>
@@ -1021,32 +921,84 @@
         通缉令与黑名单并列保存：黑名单是"已经处理完的人"，通缉令是"还没处理完的人"。
         档案一旦建立，不因时间而撤销。
       </p>
+    </div>
+  </section>
 
-      <div class="archive-preview" id="archiveDoor">
-        <div class="archive-preview-head">
-          <h3>档案</h3>
-        </div>
+  <section class="section" id="chenchong">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>陈冲势力</h2>
+        <p class="sec-desc">
+          有些东西，大小地球队发现了，但不会做出任何干预。陈冲势力是第一个——
+          它就在学校里，公开存在，记录在案。我们不碰它，只把它写下来。
+        </p>
+      </div>
+
+      <div class="faction-grid">
+
         <article class="faction-card">
           <span class="fc-kicker">档案 · 001 · 首领</span>
           <h3 class="fc-name">陈冲</h3>
           <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
           <dl class="dossier">
             <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
-            <div><dt>势力范围</dt><dd>大部分师生（目前调查到的学校里最大的组织）</dd></div>
-            <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体 · 可继续传播</dd></div>
+            <div><dt>势力范围</dt><dd>全校师生</dd></div>
+            <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体</dd></div>
             <div><dt>队方态度</dt><dd>发现 · 不予干预</dd></div>
           </dl>
-          <p class="curse">
-            陈冲势力并不是“全校师生”。按目前调查，它覆盖的是大部分师生，
-            但已经确认，这是学校内部目前调查到的最大组织。
-          </p>
-          <p class="preview-note">仅展示陈冲档案节选，其余调查记录收录于档案室。</p>
         </article>
-        <div class="archive-more">
-          <button class="btn btn-ghost" data-open-archive>查看更多档案 · 进入档案室</button>
+
+        <article class="faction-card">
+          <span class="fc-kicker">物证 · 陈冲病毒</span>
+          <h3>藏在 U 盘里的东西</h3>
+          <p>
+            病毒由陈冲研制，装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
+            "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
+          </p>
+          <div class="virus-box">
+            <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
+            <div class="virus-screen">
+              <div class="virus-taskbar">
+                <span class="vt-start">⊞</span>
+                <span class="vt-gap"></span>
+                <span class="vt-virus">陈冲（F：）</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="faction-card">
+          <span class="fc-kicker">例外 · 001 · 免疫者</span>
+          <h3 class="fc-name">7 班语文老师</h3>
+          <p class="fc-sub">全校唯一一个没有加入陈冲势力的人</p>
+          <dl class="dossier">
+            <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
+            <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
+            <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
+          </dl>
+          <p class="curse">
+            因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
+            门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">闭眼看天花板</span>
+            <span class="skill-tag">以及其他未被记录的技能</span>
+          </div>
+        </article>
+
+        <div class="panel">
+          <h3 style="color:var(--teal)">继续调查</h3>
+          <p>
+            队长与杨星祺会继续调查陈冲势力。调查归调查，干预归干预——
+            大小地球队暂时不打算做后者。
+          </p>
         </div>
+
       </div>
 
+      <p class="wanted-note">
+        另：通缉令上代号"坏人"的嫌疑人，经查为陈冲势力成员，档案 BD-W-0001 与本档案合并保存。
+      </p>
     </div>
   </section>
 
@@ -1163,7 +1115,6 @@
           有人管理、有人同意、例外可讨论。四大规则能延续至今，靠的不是绝对执行，而是"原则不变、裁量可动"。
         </p>
       </div>
-
     </div>
   </section>
 
@@ -1172,132 +1123,9 @@
       <svg viewBox="162 135 930 930" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink">
         <use href="#bd-mark" xlink:href="#bd-mark"/>
       </svg>
-      <p class="f-meta">创立于 2015 · 官网版本 3.3</p>
+      <p class="f-meta">创立于 2015 · 官网版本 3.2</p>
     </div>
   </footer>
-</div>
-
-<!-- ============================================================
-     档案室（分支界面）
-============================================================ -->
-<div class="archive-view" id="archiveView" hidden>
-  <header class="quiz-top archive-top">
-    <button class="icon-btn" id="archiveBackBtn">← 返回官网</button>
-    <div class="q-title">大小地球档案室</div>
-    <button class="icon-btn" id="archiveTopBtn">总览</button>
-  </header>
-
-  <main class="archive-main">
-    <div class="archive-intro">
-      <span class="ar-kicker">ARCHIVE · 内部资料 · 队内公开</span>
-      <div class="archive-stamp" aria-hidden="true">已归档<br>ARCHIVED</div>
-      <h1>大小地球档案室</h1>
-      <p>
-        这里保存的是大小地球队发现、记录，但不做干预的东西。
-        档案按编号归档，编号不因时间而撤销。以下内容不在官网主页陈列。
-      </p>
-      <div class="ar-meta">
-        <span>已归档 4 份</span>
-        <span>调查仍在继续</span>
-        <span>队方态度：发现 · 不予干预</span>
-      </div>
-    </div>
-
-    <div class="faction-grid">
-
-      <!-- 001 陈冲 -->
-      <article class="faction-card" id="ar-001">
-        <span class="fc-kicker">档案 · 001 · 首领</span>
-        <h3 class="fc-name">陈冲</h3>
-        <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
-        <dl class="dossier">
-          <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
-          <div><dt>势力范围</dt><dd>大部分师生（目前调查到的学校里最大的组织）</dd></div>
-          <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体 · 可继续传播</dd></div>
-          <div><dt>队方态度</dt><dd>发现 · 不予干预</dd></div>
-        </dl>
-        <p class="curse">
-          需要说明的是：陈冲势力并不是"全校师生"。按目前的调查，它覆盖的是<b>大部分师生</b>——
-          但已经确认，这是学校内部目前调查到的最大的组织。剩下那一小部分，构成了这份档案的后半部分。
-        </p>
-      </article>
-
-      <!-- 002 陈冲病毒 -->
-      <article class="faction-card" id="ar-002">
-        <span class="fc-kicker">档案 · 002 · 物证</span>
-        <h3 class="fc-name" style="font-size:clamp(20px,4vw,24px)">陈冲病毒</h3>
-        <p class="fc-sub">载体：U 盘 · 性质：电脑病毒 · 可继续传播</p>
-        <p>
-          病毒由陈冲研制，最初装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
-          "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
-        </p>
-        <p>
-          更麻烦的是：它不只是一枚电脑病毒。陈冲病毒具备<b>继续传播</b>的能力——
-          这也正是陈冲势力能长到"大部分师生"这个规模的直接原因。
-        </p>
-        <p>
-          病毒发作时，电脑画面上还会出现老虎、骷髅等奇怪的生物，具体成因不明。
-          而对人而言，它的效果更直接：只要被这枚病毒感染，附近的人就会被逐渐<b>同化</b>，
-          变成陈冲势力的一员，也就是档案里记录的"傀儡"。
-        </p>
-        <div class="virus-box">
-          <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
-          <div class="virus-screen">
-            <div class="virus-taskbar">
-              <span class="vt-start">⊞</span>
-              <span class="vt-gap"></span>
-              <span class="vt-virus">陈冲（F：）</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 003 7班语文老师 -->
-      <article class="faction-card" id="ar-003">
-        <span class="fc-kicker">档案 · 003 · 例外</span>
-        <h3 class="fc-name">7 班语文老师</h3>
-        <p class="fc-sub">天生免疫陈冲病毒 · 拒绝加入陈冲势力</p>
-        <dl class="dossier">
-          <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
-          <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
-          <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
-        </dl>
-        <p class="curse">
-          因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
-          门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
-        </p>
-      </article>
-
-      <!-- 004 李文良 -->
-      <article class="faction-card" id="ar-004">
-        <span class="fc-kicker">档案 · 004 · 特别记录</span>
-        <h3 class="fc-name">李文良</h3>
-        <p class="fc-sub">已知唯一能够消灭陈冲病毒的存在</p>
-        <dl class="dossier">
-          <div><dt>能力</dt><dd class="danger">消灭陈冲病毒</dd></div>
-          <div><dt>对比</dt><dd>语文老师是免疫，李文良是消灭</dd></div>
-        </dl>
-        <p>
-          语文老师的技能是天生免疫，病毒对她无效，但病毒本身依然存在、依然能继续传播。
-          李文良不一样：他的技能不是单纯的免疫，而是能够直接<b>消灭</b>陈冲病毒本身。
-          正因为这一点，队里专门为他新立了一份档案记录。
-        </p>
-      </article>
-
-      <!-- 调查状态 -->
-      <div class="panel" id="ar-status">
-        <h3 style="color:var(--teal)">调查状态</h3>
-        <p>
-          队长与杨星祺会继续调查陈冲势力。调查归调查，干预归干预——
-          大小地球队暂时不打算做后者。
-        </p>
-        <p style="margin-top:10px">
-          另：通缉令上代号"坏人"的嫌疑人，经查为陈冲势力成员，档案 BD-W-0001 与本档案合并保存。
-        </p>
-      </div>
-
-    </div>
-  </main>
 </div>
 
 <div class="quiz-view" id="quizView" hidden>
@@ -1356,36 +1184,6 @@
     <span><i style="background:var(--teal-tint);border:1px solid var(--teal)"></i>已作答</span>
     <span><i style="background:var(--paper-soft);border:1px solid var(--line)"></i>未作答</span>
     <span><i style="background:var(--teal)"></i>当前题</span>
-  </div>
-</div>
-
-
-<div class="overview" id="archiveOverviewPanel" hidden>
-  <div class="overview-head">
-    <h3>档案总览</h3>
-    <button class="icon-btn" id="archiveOverviewClose">关闭</button>
-  </div>
-  <div class="ar-ov-grid" id="archiveOverviewGrid">
-    <button type="button" class="ar-ov-item" data-ar-jump="ar-001">
-      <span class="ar-ov-kicker">档案 · 001 · 首领</span>
-      <span class="ar-ov-name">陈冲</span>
-    </button>
-    <button type="button" class="ar-ov-item" data-ar-jump="ar-002">
-      <span class="ar-ov-kicker">档案 · 002 · 物证</span>
-      <span class="ar-ov-name">陈冲病毒</span>
-    </button>
-    <button type="button" class="ar-ov-item" data-ar-jump="ar-003">
-      <span class="ar-ov-kicker">档案 · 003 · 例外</span>
-      <span class="ar-ov-name">7 班语文老师</span>
-    </button>
-    <button type="button" class="ar-ov-item" data-ar-jump="ar-004">
-      <span class="ar-ov-kicker">档案 · 004 · 特别记录</span>
-      <span class="ar-ov-name">李文良</span>
-    </button>
-    <button type="button" class="ar-ov-item" data-ar-jump="ar-status">
-      <span class="ar-ov-kicker">调查状态</span>
-      <span class="ar-ov-name">最新进展</span>
-    </button>
   </div>
 </div>
 
@@ -1448,9 +1246,8 @@
   var idx = 0;
   var answers = new Array(TOTAL).fill('');
 
-  var siteView    = document.getElementById('siteView');
-  var quizView    = document.getElementById('quizView');
-  var archiveView = document.getElementById('archiveView');
+  var siteView   = document.getElementById('siteView');
+  var quizView   = document.getElementById('quizView');
 
   var quizCard   = document.getElementById('quizCard');
   var doneCard   = document.getElementById('doneCard');
@@ -1471,17 +1268,8 @@
   var overviewGrid = document.getElementById('overviewGrid');
   var overviewClose = document.getElementById('overviewClose');
 
-  var archiveBackBtn = document.getElementById('archiveBackBtn');
-  var archiveTopBtn  = document.getElementById('archiveTopBtn');
-
-
-  var archiveOverviewPanel = document.getElementById('archiveOverviewPanel');
-  var archiveOverviewClose = document.getElementById('archiveOverviewClose');
-  var archiveOverviewGrid  = document.getElementById('archiveOverviewGrid');
-
   var saveTimer = null;
 
-  /* ---------- 草稿 ---------- */
   function loadDraft() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -1578,7 +1366,6 @@
     }
   });
 
-  /* ---------- 总览 ---------- */
   function buildOverview() {
     overviewGrid.innerHTML = '';
     for (var i = 0; i < TOTAL; i++) {
@@ -1622,7 +1409,6 @@
     if (e.target === overviewPanel) closeOverview();
   });
 
-  /* ---------- 答卷导出 ---------- */
   function buildContent() {
     var now = new Date();
     var dateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate())
@@ -1728,44 +1514,13 @@
     window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
   });
 
-  /* ---------- 路由 ---------- */
   var savedScrollY = 0;
   var quizOpen = false;
-  var booted = false;
-
-  /* 关闭浏览器自带的滚动恢复，由我们统一管理 */
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
-
-  /* 关键：html 上有 scroll-behavior:smooth，
-     window.scrollTo 的 behavior:'auto' 会继承它，导致"平滑滚回顶部"，
-     从而让视图切换时滚动判定错乱。这里临时压制，确保瞬时到位。 */
-  function applyScroll(y) {
-    var root = document.documentElement;
-    var prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, y);
-    root.style.scrollBehavior = prev;
-
-    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
-    raf(function () {
-      raf(function () {
-        root.style.scrollBehavior = 'auto';
-        window.scrollTo(0, y);
-        root.style.scrollBehavior = prev;
-      });
-    });
-  }
 
   function openQuiz() {
-    if (location.hash === '#/quiz') return;
+    savedScrollY = window.scrollY || 0;
+    if (location.hash === '#/quiz') { route(); return; }
     location.hash = '#/quiz';
-  }
-
-  function openArchive() {
-    if (location.hash === '#/archive') return;
-    location.hash = '#/archive';
   }
 
   function closeView() {
@@ -1775,25 +1530,16 @@
       location.hash = '';
     }
     route();
+    window.scrollTo({ top: savedScrollY, behavior: 'auto' });
   }
 
   function route() {
     var hash = location.hash;
     var isQuiz = (hash === '#/quiz');
-    var isArchive = (hash === '#/archive');
-    var offSite = isQuiz || isArchive;
 
-    /* 仅在「从官网离开」这一刻记录官网滚动位置 */
-    if (offSite && !siteView.hidden) {
-      savedScrollY = window.scrollY || window.pageYOffset || 0;
-    }
-
-    siteView.hidden = offSite;
+    siteView.hidden = isQuiz;
     quizView.hidden = !isQuiz;
-    archiveView.hidden = !isArchive;
-    document.body.classList.toggle('is-quiz', offSite);
-
-    archiveOverviewPanel.hidden = true;
+    document.body.classList.toggle('is-quiz', isQuiz);
 
     if (isQuiz) {
       if (!quizOpen) {
@@ -1802,27 +1548,12 @@
         quizCard.hidden = false;
       }
       quizOpen = true;
-      overviewPanel.hidden = true;
-      document.body.style.overflow = '';
       render();
-    } else if (isArchive) {
-      quizOpen = false;
-      overviewPanel.hidden = true;
-      document.body.style.overflow = '';
+      window.scrollTo({ top: 0, behavior: 'auto' });
     } else {
       quizOpen = false;
       overviewPanel.hidden = true;
       document.body.style.overflow = '';
-    }
-
-    /* 视图切换后统一校正滚动位置：
-       问卷 / 档案 → 回顶部；官网 → 还原离开时的位置 */
-    var targetY = offSite ? 0 : savedScrollY;
-    if (!booted) {
-      booted = true;
-      if (offSite) applyScroll(0);
-    } else {
-      applyScroll(targetY);
     }
   }
 
@@ -1830,47 +1561,12 @@
     btn.addEventListener('click', openQuiz);
   });
 
-  document.querySelectorAll('[data-open-archive]').forEach(function (btn) {
-    btn.addEventListener('click', openArchive);
-  });
-
   backBtn.addEventListener('click', closeView);
   backHomeBtn.addEventListener('click', closeView);
-  archiveBackBtn.addEventListener('click', closeView);
-
-  /* ---------- 档案总览 ---------- */
-  function openArchiveOverview() {
-    archiveOverviewPanel.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeArchiveOverview() {
-    archiveOverviewPanel.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  archiveTopBtn.addEventListener('click', openArchiveOverview);
-  archiveOverviewClose.addEventListener('click', closeArchiveOverview);
-  archiveOverviewPanel.addEventListener('click', function (e) {
-    if (e.target === archiveOverviewPanel) closeArchiveOverview();
-  });
-
-  archiveOverviewGrid.addEventListener('click', function (e) {
-    var item = e.target.closest('[data-ar-jump]');
-    if (!item) return;
-    var target = document.getElementById(item.dataset.arJump);
-    closeArchiveOverview();
-    if (target) {
-      window.requestAnimationFrame(function () {
-        target.scrollIntoView({ behavior: REDUCE_MOTION ? 'auto' : 'smooth', block: 'start' });
-      });
-    }
-  });
 
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
 
-  /* ---------- 导航高亮 ---------- */
   (function navHighlight() {
     var links = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
     var sections = [];
@@ -1899,7 +1595,6 @@
     update();
   })();
 
-  /* ---------- 导航阴影 ---------- */
   (function navShadow() {
     var navEl = document.querySelector('.nav');
     if (!navEl) return;
@@ -1910,17 +1605,12 @@
     onScroll();
   })();
 
-  /* ---------- 滚动渐显 ---------- */
   (function revealOnScroll() {
-    var roots = [document.getElementById('siteView'), document.getElementById('archiveView')]
-      .filter(Boolean);
-    if (!roots.length) return;
+    var root = document.getElementById('siteView');
+    if (!root) return;
 
-    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row,.bl-item,.poster,.wanted-note,.archive-door,.archive-intro,.faction-card';
-    var els = [];
-    roots.forEach(function (root) {
-      Array.prototype.slice.call(root.querySelectorAll(sel)).forEach(function (el) { els.push(el); });
-    });
+    var sel = '.sec-head,.card,.tl,.step,.rule,.panel,.deprecated,.fire,.cs-item,.cta-row,.bl-item,.poster,.faction-card,.wanted-note';
+    var els = Array.prototype.slice.call(root.querySelectorAll(sel));
     if (!els.length) return;
 
     var groups = [];
@@ -1956,7 +1646,7 @@
     els.forEach(function (el) { io.observe(el); });
   })();
 
-  /* ---------- 黑名单：查看原因 ---------- */
+  /* ---- 黑名单：查看原因 ---- */
   (function blacklistReason() {
     var btn = document.getElementById('blReasonBtn');
     var box = document.getElementById('blReason');
