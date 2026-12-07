@@ -473,6 +473,52 @@
   .footer svg:hover{transform:rotate(360deg)}
   .footer .f-meta{font-size:12px;color:var(--ink-faint);letter-spacing:.06em}
 
+  /* ===== 彩蛋：队徽五连击 ===== */
+  @keyframes brandPop{
+    0%{transform:scale(1) rotate(0)}
+    45%{transform:scale(.82) rotate(-14deg)}
+    100%{transform:scale(1) rotate(0)}
+  }
+  .brand.brand-tap svg{animation:brandPop .42s cubic-bezier(.22,.61,.36,1)}
+
+  .egg-view{min-height:100vh;display:flex;flex-direction:column}
+  .egg-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;
+    padding:12px 20px;background:rgba(239,228,203,.92);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .egg-top .e-title{flex:1;text-align:center;font-family:var(--serif);font-size:13.5px;
+    font-weight:700;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .egg-main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:40px 20px 64px}
+  .egg-card{position:relative;background:var(--paper-soft);border:1px solid var(--line);
+    border-radius:14px;padding:34px 24px 30px;text-align:center;overflow:hidden;
+    background-image:repeating-linear-gradient(var(--paper-soft) 0 37px, var(--line-soft) 37px 38px);
+    background-position:0 96px;
+    animation:eggIn .55s ease both}
+  @keyframes eggIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .egg-card::before{content:"";position:absolute;inset:9px;border:1px dashed var(--line-soft);
+    border-radius:9px;pointer-events:none}
+  .egg-stamp{position:absolute;top:16px;right:14px;transform:rotate(7deg);z-index:1;
+    border:1.5px solid rgba(138,58,44,.45);color:rgba(138,58,44,.72);
+    font-family:var(--serif);font-size:10px;font-weight:700;letter-spacing:.14em;
+    padding:3px 7px;border-radius:3px}
+  .egg-seal{position:relative;width:84px;height:84px;margin:0 auto 20px;color:var(--teal)}
+  .egg-seal svg{width:100%;height:100%;overflow:visible;animation:eggSpin 9s linear infinite}
+  .egg-seal::after{content:"";position:absolute;inset:-10px;border:1px dashed rgba(47,99,88,.38);
+    border-radius:50%;animation:eggSpin 18s linear infinite reverse}
+  @keyframes eggSpin{to{transform:rotate(360deg)}}
+  .egg-kicker{font-family:var(--serif);font-size:11.5px;letter-spacing:.18em;
+    color:var(--ink-faint);margin-bottom:10px}
+  .egg-title{font-size:clamp(23px,5.6vw,29px);font-weight:900;letter-spacing:.03em;line-height:1.35}
+  .egg-lead{margin-top:12px;font-size:14.5px;color:var(--ink-dim);line-height:1.9}
+  .egg-note{margin-top:20px;text-align:left;font-size:13.5px;color:var(--ink-dim);
+    line-height:1.95;border-left:2px solid rgba(47,99,88,.35);padding-left:12px}
+  .egg-btn{margin-top:24px;padding:13px 26px;font-size:14px;text-decoration:none}
+  .egg-url{margin-top:12px;font-family:var(--serif);font-size:12px;
+    color:var(--ink-faint);letter-spacing:.04em;word-break:break-all}
+  .egg-foot{margin-top:22px;font-size:12px;color:var(--ink-faint)}
+  @media (prefers-reduced-motion:reduce){
+    .egg-card,.egg-seal svg,.egg-seal::after,.brand.brand-tap svg{animation:none !important}
+  }
+
   .quiz-view{min-height:100vh;display:flex;flex-direction:column}
   .quiz-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;
     padding:12px 20px;background:rgba(239,228,203,.92);backdrop-filter:blur(10px);
@@ -1174,6 +1220,41 @@
   </main>
 </div>
 
+<!-- ===== 彩蛋界面：连续点击队徽 5 下进入 ===== -->
+<div class="egg-view" id="eggView" hidden>
+  <header class="egg-top">
+    <button class="icon-btn" id="eggBackBtn">← 返回官网</button>
+    <div class="e-title">隐藏档案 · 彩蛋</div>
+  </header>
+
+  <main class="egg-main">
+    <section class="egg-card">
+      <span class="egg-stamp">内部档案</span>
+
+      <div class="egg-seal" aria-hidden="true">
+        <svg viewBox="162 135 930 930" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <use href="#bd-mark" xlink:href="#bd-mark"/>
+        </svg>
+      </div>
+
+      <p class="egg-kicker">// 五连击 · 校验通过</p>
+      <h2 class="egg-title">你找到了彩蛋</h2>
+      <p class="egg-lead">队徽被连续敲了五下，<br>官网背后的档案柜开了。</p>
+
+      <p class="egg-note">
+        这里放着团队的数字档案柜：旧版本、旧地图，
+        以及一些从来没放上首页的东西。取走之前，记得自己是在哪找到它的。
+      </p>
+
+      <a class="btn btn-primary egg-btn" id="eggLink"
+         href="https://wwbgk.lanzoum.com/b019wdy71e"
+         target="_blank" rel="noopener noreferrer">打开彩蛋档案 ↗</a>
+      <p class="egg-url">wwbgk.lanzoum.com/b019wdy71e</p>
+      <p class="egg-foot">打不开的话，把上面的地址复制到浏览器里再试一次。</p>
+    </section>
+  </main>
+</div>
+
 <div class="overview" id="overviewPanel" hidden>
   <div class="overview-head">
     <h3>题目总览</h3>
@@ -1248,6 +1329,7 @@
 
   var siteView   = document.getElementById('siteView');
   var quizView   = document.getElementById('quizView');
+  var eggView    = document.getElementById('eggView');
 
   var quizCard   = document.getElementById('quizCard');
   var doneCard   = document.getElementById('doneCard');
@@ -1536,10 +1618,13 @@
   function route() {
     var hash = location.hash;
     var isQuiz = (hash === '#/quiz');
+    var isEgg = (hash === '#/egg');
 
-    siteView.hidden = isQuiz;
+    siteView.hidden = isQuiz || isEgg;
     quizView.hidden = !isQuiz;
+    eggView.hidden = !isEgg;
     document.body.classList.toggle('is-quiz', isQuiz);
+    document.body.classList.toggle('is-egg', isEgg);
 
     if (isQuiz) {
       if (!quizOpen) {
@@ -1563,6 +1648,50 @@
 
   backBtn.addEventListener('click', closeView);
   backHomeBtn.addEventListener('click', closeView);
+
+  /* ---- 彩蛋：连续点击官网首部的队徽 5 下 ---- */
+  var eggBackBtn = document.getElementById('eggBackBtn');
+  var EGG_HITS = 5;
+  var EGG_WINDOW = 1600;
+  var eggHits = 0;
+  var eggResetTimer = null;
+
+  function openEgg() {
+    savedScrollY = window.scrollY || 0;
+    if (location.hash === '#/egg') { route(); return; }
+    location.hash = '#/egg';
+  }
+
+  (function eggTrigger() {
+    var brandEl = document.querySelector('.nav .brand');
+    if (!brandEl) return;
+
+    brandEl.addEventListener('click', function (e) {
+      /* 点队徽：回到顶部 + 累计连击次数（连击 5 下开彩蛋） */
+      e.preventDefault();
+      eggHits += 1;
+      clearTimeout(eggResetTimer);
+
+      if (eggHits >= EGG_HITS) {
+        eggHits = 0;
+        brandEl.classList.remove('brand-tap');
+        openEgg();
+        return;
+      }
+
+      brandEl.classList.remove('brand-tap');
+      void brandEl.offsetWidth;
+      brandEl.classList.add('brand-tap');
+      eggResetTimer = setTimeout(function () { eggHits = 0; }, EGG_WINDOW);
+      window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+    });
+  })();
+
+  if (eggBackBtn) eggBackBtn.addEventListener('click', closeView);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && location.hash === '#/egg') closeView();
+  });
 
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
