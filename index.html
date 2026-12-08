@@ -397,6 +397,20 @@
   }
   .faction-card .dossier{margin-top:16px}
 
+  /* 档案分页：标题旁的页码 + 箭头 */
+  .fc-head{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+  .fc-pager{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+  .fc-arrow{width:30px;height:30px;padding:0;display:grid;place-items:center;
+    border-radius:7px;border:1px solid var(--line);background:transparent;
+    color:var(--ink-dim);font-family:var(--sans);font-size:15px;line-height:1;
+    cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease}
+  .fc-arrow:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
+  .fc-arrow:disabled{opacity:.3;cursor:not-allowed}
+  .fc-count{min-width:58px;text-align:center;font-family:var(--serif);font-size:12px;
+    font-weight:700;letter-spacing:.1em;color:var(--ink-dim)}
+  .faction-page{display:grid;gap:14px;animation:fcPageIn .3s ease both}
+  @keyframes fcPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
   .virus-box{
     margin-top:16px;border-radius:8px;overflow:hidden;
     border:1px solid rgba(43,36,29,.55);
@@ -473,13 +487,13 @@
   .footer svg:hover{transform:rotate(360deg)}
   .footer .f-meta{font-size:12px;color:var(--ink-faint);letter-spacing:.06em}
 
-  /* ===== 彩蛋：队徽五连击 ===== */
-  @keyframes brandPop{
-    0%{transform:scale(1) rotate(0)}
-    45%{transform:scale(.82) rotate(-14deg)}
-    100%{transform:scale(1) rotate(0)}
+  /* ===== 彩蛋：首屏墨色徽记五连击 ===== */
+  @keyframes emblemPop{
+    0%{transform:scale(1)}
+    45%{transform:scale(.93) rotate(-2.5deg)}
+    100%{transform:scale(1)}
   }
-  .brand.brand-tap svg{animation:brandPop .42s cubic-bezier(.22,.61,.36,1)}
+  .hero-visual.emblem-tap{animation:emblemPop .42s cubic-bezier(.22,.61,.36,1)}
 
   .egg-view{min-height:100vh;display:flex;flex-direction:column}
   .egg-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;
@@ -516,7 +530,7 @@
     color:var(--ink-faint);letter-spacing:.04em;word-break:break-all}
   .egg-foot{margin-top:22px;font-size:12px;color:var(--ink-faint)}
   @media (prefers-reduced-motion:reduce){
-    .egg-card,.egg-seal svg,.egg-seal::after,.brand.brand-tap svg{animation:none !important}
+    .egg-card,.egg-seal svg,.egg-seal::after,.hero-visual.emblem-tap,.faction-page{animation:none !important}
   }
 
   .quiz-view{min-height:100vh;display:flex;flex-direction:column}
@@ -683,6 +697,10 @@
     .dossier dd.danger::after{animation:none !important}
   }
 </style>
+<noscript><style>
+  .fc-pager{display:none !important}
+  #fcPages .faction-page[hidden]{display:grid !important}
+</style></noscript>
 </head>
 <body>
 
@@ -973,73 +991,113 @@
   <section class="section" id="chenchong">
     <div class="wrap">
       <div class="sec-head">
-        <h2>陈冲势力</h2>
+        <div class="fc-head">
+          <h2>陈冲势力</h2>
+          <div class="fc-pager" role="group" aria-label="档案翻页">
+            <button class="fc-arrow" id="fcPrev" type="button" aria-label="上一页">‹</button>
+            <span class="fc-count" id="fcCount" aria-live="polite">01 / 02</span>
+            <button class="fc-arrow" id="fcNext" type="button" aria-label="下一页">›</button>
+          </div>
+        </div>
         <p class="sec-desc">
-          有些东西，大小地球队发现了，但不会做出任何干预。陈冲势力是第一个——
-          它就在学校里，公开存在，记录在案。我们不碰它，只把它写下来。
+          昌江中学是个鱼龙混杂的地方。大小地球队在那里发现、并记录下不少事情，
+          其中大部分都绕着同一个名字展开——陈冲势力。所以这个板块用它来命名。
+          我们并不是完全不干预，只是多数时候只看、不动手。
         </p>
       </div>
 
-      <div class="faction-grid">
+      <div class="faction-grid fc-pages" id="fcPages">
 
-        <article class="faction-card">
-          <span class="fc-kicker">档案 · 001 · 首领</span>
-          <h3 class="fc-name">陈冲</h3>
-          <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
-          <dl class="dossier">
-            <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
-            <div><dt>势力范围</dt><dd>全校师生</dd></div>
-            <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体</dd></div>
-            <div><dt>队方态度</dt><dd>发现 · 不予干预</dd></div>
-          </dl>
-        </article>
+        <div class="faction-page" data-page="1">
 
-        <article class="faction-card">
-          <span class="fc-kicker">物证 · 陈冲病毒</span>
-          <h3>藏在 U 盘里的东西</h3>
-          <p>
-            病毒由陈冲研制，装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
-            "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
-          </p>
-          <div class="virus-box">
-            <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
-            <div class="virus-screen">
-              <div class="virus-taskbar">
-                <span class="vt-start">⊞</span>
-                <span class="vt-gap"></span>
-                <span class="vt-virus">陈冲（F：）</span>
+          <article class="faction-card">
+            <span class="fc-kicker">档案 · 001 · 首领</span>
+            <h3 class="fc-name">陈冲</h3>
+            <p class="fc-sub">表面身份：昌江中学的一名普通历史老师</p>
+            <dl class="dossier">
+              <div><dt>真实身份</dt><dd class="danger">陈冲势力首领</dd></div>
+              <div><dt>势力范围</dt><dd>全校大部分师生 · 昌江中学最大的势力</dd></div>
+              <div><dt>核心技术</dt><dd>陈冲病毒 · U 盘载体</dd></div>
+              <div><dt>队方态度</dt><dd>发现 · 多数时候只看不干预</dd></div>
+            </dl>
+          </article>
+
+          <article class="faction-card">
+            <span class="fc-kicker">档案 · 002 · 物证</span>
+            <h3>藏在 U 盘里的东西</h3>
+            <p>
+              病毒由陈冲研制，装在一枚 U 盘里。只要 U 盘插进电脑，屏幕右下角就会一直挂着
+              "陈冲（F：）"的字样——不弹窗、不报错，就那样一直待着，关不掉。
+            </p>
+            <div class="virus-box">
+              <div class="virus-bar"><i></i>U 盘已插入 · 可移动磁盘 (F：)</div>
+              <div class="virus-screen">
+                <div class="virus-taskbar">
+                  <span class="vt-start">⊞</span>
+                  <span class="vt-gap"></span>
+                  <span class="vt-virus">陈冲（F：）</span>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+            <p class="curse">
+              但它不只是个甩不掉的图标：<b>插进电脑之后，亲眼看见它的人会成为陈冲势力的手下</b>，
+              也就是陈冲的傀儡。傀儡还能在附近召唤骷髅、老虎等手下——它真正厉害的地方在这里。
+            </p>
+          </article>
 
-        <article class="faction-card">
-          <span class="fc-kicker">例外 · 001 · 免疫者</span>
-          <h3 class="fc-name">7 班语文老师</h3>
-          <p class="fc-sub">全校唯一一个没有加入陈冲势力的人</p>
-          <dl class="dossier">
-            <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
-            <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
-            <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
-          </dl>
-          <p class="curse">
-            因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
-            门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
-          </p>
-          <div class="skill-tags">
-            <span class="skill-tag">闭眼看天花板</span>
-            <span class="skill-tag">以及其他未被记录的技能</span>
-          </div>
-        </article>
+          <article class="faction-card">
+            <span class="fc-kicker">档案 · 003 · 免疫者（例外）</span>
+            <h3 class="fc-name">7 班语文老师</h3>
+            <p class="fc-sub">被记录者中唯一一个天生免疫陈冲病毒的人</p>
+            <dl class="dossier">
+              <div><dt>体质</dt><dd>天生免疫陈冲病毒</dd></div>
+              <div><dt>立场</dt><dd>拒绝加入陈冲势力</dd></div>
+              <div><dt>诅咒</dt><dd class="danger">永远关不掉任何东西</dd></div>
+            </dl>
+            <p class="curse">
+              因为不加入，语文老师受到了诅咒：<b>永远关不掉任何东西</b>。
+              门、窗、抽屉、浏览器标签页，以及任何弹出的对话框，都关不掉。
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">天生免疫陈冲病毒</span>
+              <span class="skill-tag">闭眼看天花板</span>
+              <span class="skill-tag">以及其他未被记录的技能</span>
+            </div>
+          </article>
 
+        </div>
+
+        <div class="faction-page" data-page="2" hidden>
+
+          <article class="faction-card">
+            <span class="fc-kicker">档案 · 004 · 清除者</span>
+            <h3 class="fc-name">李文良</h3>
+            <p class="fc-sub">目前只记录到这一位：能把陈冲病毒直接消灭的人</p>
+            <dl class="dossier">
+              <div><dt>技能</dt><dd>消灭该电脑上的陈冲病毒</dd></div>
+              <div><dt>与免疫的差别</dt><dd>免疫只是不受影响，他能直接消灭</dd></div>
+              <div><dt>习惯</dt><dd>喜欢躲起来</dd></div>
+              <div><dt>立场</dt><dd>不加入陈冲势力 · 愿意出手</dd></div>
+            </dl>
+            <p class="curse">
+              队长和杨星祺曾收到语文老师的一道使命：<b>消灭陈冲病毒</b>。
+              两人拿着这道使命手足无措，最后是队长联系上了躲起来的李文良——
+              7 班电脑上的陈冲病毒，就是被他清掉的。
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+      <div class="faction-grid" style="margin-top:14px">
         <div class="panel">
           <h3 style="color:var(--teal)">继续调查</h3>
           <p>
-            队长与杨星祺会继续调查陈冲势力。调查归调查，干预归干预——
-            大小地球队暂时不打算做后者。
+            队长与杨星祺会继续调查陈冲势力。我们并不主张完全不干预——
+            多数时候只看不动手，该出手的时候（比如清掉 7 班电脑上的病毒）就出手。
           </p>
         </div>
-
       </div>
 
       <p class="wanted-note">
@@ -1663,27 +1721,28 @@
   }
 
   (function eggTrigger() {
-    var brandEl = document.querySelector('.nav .brand');
-    if (!brandEl) return;
+    /* 首屏右侧那枚墨色徽记（深色那个），不是顶栏的绿色小标 */
+    var emblemEl = document.querySelector('.hero-visual .emblem');
+    var popEl = document.querySelector('.hero-visual');
+    if (!emblemEl) return;
 
-    brandEl.addEventListener('click', function (e) {
-      /* 点队徽：回到顶部 + 累计连击次数（连击 5 下开彩蛋） */
-      e.preventDefault();
+    emblemEl.addEventListener('click', function () {
       eggHits += 1;
       clearTimeout(eggResetTimer);
 
       if (eggHits >= EGG_HITS) {
         eggHits = 0;
-        brandEl.classList.remove('brand-tap');
+        if (popEl) popEl.classList.remove('emblem-tap');
         openEgg();
         return;
       }
 
-      brandEl.classList.remove('brand-tap');
-      void brandEl.offsetWidth;
-      brandEl.classList.add('brand-tap');
+      if (popEl) {
+        popEl.classList.remove('emblem-tap');
+        void popEl.offsetWidth;
+        popEl.classList.add('emblem-tap');
+      }
       eggResetTimer = setTimeout(function () { eggHits = 0; }, EGG_WINDOW);
-      window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
     });
   })();
 
@@ -1773,6 +1832,46 @@
     }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
 
     els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---- 陈冲势力：档案分页（每页 3 个档案） ---- */
+  (function factionPager() {
+    var pages = Array.prototype.slice.call(
+      document.querySelectorAll('#fcPages .faction-page'));
+    var prevBtn = document.getElementById('fcPrev');
+    var nextBtn = document.getElementById('fcNext');
+    var countEl = document.getElementById('fcCount');
+    if (pages.length < 2 || !prevBtn || !nextBtn || !countEl) return;
+
+    var cur = 0;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function render() {
+      pages.forEach(function (page, i) {
+        var active = (i === cur);
+        page.hidden = !active;
+        if (!active) return;
+        Array.prototype.forEach.call(page.querySelectorAll('.faction-card'), function (card) {
+          card.classList.add('in');
+        });
+        /* 重播一次翻页动画 */
+        page.style.animation = 'none';
+        void page.offsetWidth;
+        page.style.animation = '';
+      });
+      countEl.textContent = pad(cur + 1) + ' / ' + pad(pages.length);
+      prevBtn.disabled = (cur === 0);
+      nextBtn.disabled = (cur === pages.length - 1);
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (cur > 0) { cur -= 1; render(); }
+    });
+    nextBtn.addEventListener('click', function () {
+      if (cur < pages.length - 1) { cur += 1; render(); }
+    });
+
+    render();
   })();
 
   /* ---- 黑名单：查看原因 ---- */
