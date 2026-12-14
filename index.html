@@ -414,6 +414,54 @@
   .fc-arrow:disabled{opacity:.3;cursor:not-allowed}
   .fc-count{min-width:58px;text-align:center;font-family:var(--serif);font-size:12px;
     font-weight:700;letter-spacing:.1em;color:var(--ink-dim)}
+  /* 页码可点击：弹出档案跳转面板 */
+  button.fc-count{
+    min-width:64px;padding:5px 9px;border-radius:7px;cursor:pointer;
+    border:1px solid transparent;background:transparent;
+    transition:color .2s ease,border-color .2s ease,background .2s ease}
+  button.fc-count::after{content:"⌄";margin-left:6px;font-size:11px;opacity:.55}
+  button.fc-count:hover,button.fc-count[aria-expanded="true"]{
+    color:var(--ink);border-color:var(--line);background:var(--paper-soft)}
+  .fc-pager-foot{display:flex;justify-content:center;margin-top:18px}
+  .fc-pager-foot .fc-pager{margin-left:0}
+
+  .fc-jump{
+    position:fixed;z-index:210;width:min(92vw,320px);
+    max-height:min(60vh,400px);display:flex;flex-direction:column;
+    border:1px solid var(--line);border-radius:12px;background:var(--paper-soft);
+    box-shadow:0 24px 48px -30px rgba(43,36,29,.9);
+    overflow:hidden;animation:fcJumpIn .18s ease both}
+  .fc-jump[hidden]{display:none}
+  @keyframes fcJumpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .fc-jump-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 16px;border-bottom:1px dashed var(--line-soft);
+    font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--ink-faint)}
+  .fc-jump-list{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:6px;display:grid;gap:2px}
+  .fc-jump-group{
+    padding:9px 12px 4px;font-size:10px;font-weight:700;letter-spacing:.2em;
+    color:var(--ink-faint)}
+  .fc-jump-item{
+    display:flex;align-items:baseline;gap:9px;width:100%;
+    padding:9px 12px;border:none;border-radius:8px;background:transparent;
+    text-align:left;cursor:pointer;color:var(--ink-dim);
+    font-family:var(--sans);font-size:13.4px;line-height:1.6}
+  .fc-jump-item:hover,.fc-jump-item:focus-visible{background:var(--paper);color:var(--ink)}
+  .fc-jump-item .j-no{
+    flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;letter-spacing:.08em;color:var(--ink-faint)}
+  .fc-jump-item .j-name{font-weight:700;color:var(--ink)}
+  .fc-jump-item .j-tag{margin-left:auto;flex:none;font-size:10.5px;letter-spacing:.08em;color:var(--ink-faint)}
+  .fc-jump-item.current{background:var(--teal-tint)}
+  .fc-jump-item.current .j-no,.fc-jump-item.current .j-tag{color:var(--teal)}
+  .fc-jump-empty{padding:18px 14px;font-size:12.5px;color:var(--ink-faint);text-align:center}
+
+  @keyframes fcFlash{
+    0%,100%{box-shadow:none}
+    22%,72%{box-shadow:0 0 0 2px var(--teal),0 18px 38px -26px rgba(47,99,88,.85)}
+  }
+  .faction-card.flash{animation:fcFlash 1.5s ease both}
+
   .faction-page{display:grid;gap:14px;animation:fcPageIn .3s ease both}
   @keyframes fcPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -727,6 +775,7 @@
 </style>
 <noscript><style>
   .fc-pager{display:none !important}
+  .fc-pager-foot{display:none !important}
   #fcPages .faction-page[hidden]{display:grid !important}
 </style></noscript>
 </head>
@@ -735,6 +784,14 @@
 <div class="site-toast" id="siteToast" role="status" aria-live="polite">
   <span class="st-kicker">校园篇章</span>
   <span class="st-body">包括<b>黑名单</b>和<b>通缉令</b>和<b>陈冲势力</b></span>
+</div>
+
+<div class="fc-jump" id="fcJump" role="dialog" aria-label="跳转到指定档案" hidden>
+  <div class="fc-jump-head">
+    <span>跳转到指定档案</span>
+    <span id="fcJumpMeta"></span>
+  </div>
+  <div class="fc-jump-list" id="fcJumpList"></div>
 </div>
 
 <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -981,7 +1038,7 @@
           <h2>陈冲势力</h2>
           <div class="fc-pager" role="group" aria-label="档案翻页">
             <button class="fc-arrow" id="fcPrev" type="button" aria-label="上一页">‹</button>
-            <span class="fc-count" id="fcCount" aria-live="polite">01 / 03</span>
+            <button class="fc-count" id="fcCount" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="fcJump" title="点击跳转到指定档案">01 / 03</button>
             <button class="fc-arrow" id="fcNext" type="button" aria-label="下一页">›</button>
           </div>
         </div>
@@ -1099,8 +1156,8 @@
               <div><dt>技能二</dt><dd class="danger">拿出小小本</dd></div>
             </dl>
             <p class="curse">
-              <b>寸草不生</b>：凡是跟她扯上关系的人都会患病——邻居得艾滋、朋友不孕不育、
-              邻居的朋友的家人得了抑郁症……牵连的范围很宽。
+              <b>寸草不生</b>：凡是跟她扯上关系的人都会患病——如邻居残疾、朋友不孕不育、
+              邻居的朋友的家人的孩子的同学的妹妹得了抑郁症等……牵连的范围很宽。
             </p>
             <p class="curse">
               <b>拿出小小本</b>：对范围内的生物起定格作用，被定格的人动不了。
@@ -1194,6 +1251,14 @@
 
         </div>
 
+      </div>
+
+      <div class="fc-pager-foot">
+        <div class="fc-pager" role="group" aria-label="档案翻页（页面底部）">
+          <button class="fc-arrow" id="fcPrevFoot" type="button" aria-label="上一页">‹</button>
+          <button class="fc-count" id="fcCountFoot" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="fcJump" title="点击跳转到指定档案">01 / 03</button>
+          <button class="fc-arrow" id="fcNextFoot" type="button" aria-label="下一页">›</button>
+        </div>
       </div>
 
       <div class="faction-grid" style="margin-top:14px">
@@ -1910,17 +1975,108 @@
     els.forEach(function (el) { io.observe(el); });
   })();
 
-  /* ---- 陈冲势力：档案分页（每页 3 个档案） ---- */
+  /* ---- 陈冲势力：档案分页（每页 3 个档案）+ 页码跳转 ---- */
   (function factionPager() {
     var pages = Array.prototype.slice.call(
       document.querySelectorAll('#fcPages .faction-page'));
-    var prevBtn = document.getElementById('fcPrev');
-    var nextBtn = document.getElementById('fcNext');
-    var countEl = document.getElementById('fcCount');
-    if (pages.length < 2 || !prevBtn || !nextBtn || !countEl) return;
+    var jump = document.getElementById('fcJump');
+    var jumpList = document.getElementById('fcJumpList');
+    var jumpMeta = document.getElementById('fcJumpMeta');
+
+    function ctl(ids) {
+      var o = {
+        prev: document.getElementById(ids.prev),
+        next: document.getElementById(ids.next),
+        count: document.getElementById(ids.count)
+      };
+      return (o.prev && o.next && o.count) ? o : null;
+    }
+    var groups = [
+      ctl({ prev: 'fcPrev', next: 'fcNext', count: 'fcCount' }),
+      ctl({ prev: 'fcPrevFoot', next: 'fcNextFoot', count: 'fcCountFoot' })
+    ].filter(Boolean);
+
+    if (pages.length < 2 || !groups.length) return;
 
     var cur = 0;
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    var items = [];
+    var total = 0;
+    var openFor = null;
+    var padLen = Math.max(2, String(pages.length).length);
+
+    function pad(n) {
+      var s = String(n);
+      while (s.length < padLen) s = '0' + s;
+      return s;
+    }
+
+    /* 把所有档案按页列进跳转面板 */
+    function buildJumpList() {
+      if (!jump || !jumpList) return;
+      var frag = document.createDocumentFragment();
+      items = [];
+      total = 0;
+      pages.forEach(function (page, pi) {
+        var cards = page.querySelectorAll('.faction-card');
+        if (!cards.length) return;
+        var head = document.createElement('div');
+        head.className = 'fc-jump-group';
+        head.textContent = '第 ' + (pi + 1) + ' 页';
+        frag.appendChild(head);
+        Array.prototype.forEach.call(cards, function (card) {
+          total += 1;
+          var kicker = card.querySelector('.fc-kicker');
+          var nameEl = card.querySelector('.fc-name, h3');
+          var m = (kicker ? kicker.textContent : '').match(/(\d{3})\s*·\s*(.+)$/);
+          var no = m ? m[1] : ('00' + total).slice(-3);
+          var tag = m ? m[2].trim() : '';
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'fc-jump-item';
+          btn.setAttribute('data-page', pi);
+
+          var noEl = document.createElement('span');
+          noEl.className = 'j-no';
+          noEl.textContent = no;
+          btn.appendChild(noEl);
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'j-name';
+          nameSpan.textContent = nameEl ? nameEl.textContent.trim() : '未命名档案';
+          btn.appendChild(nameSpan);
+
+          if (tag) {
+            var tagEl = document.createElement('span');
+            tagEl.className = 'j-tag';
+            tagEl.textContent = tag;
+            btn.appendChild(tagEl);
+          }
+
+          btn.addEventListener('click', function () { jumpTo(pi, card); });
+          items.push({ btn: btn, page: pi, card: card });
+          frag.appendChild(btn);
+        });
+      });
+
+      jumpList.textContent = '';
+      if (!total) {
+        var empty = document.createElement('p');
+        empty.className = 'fc-jump-empty';
+        empty.textContent = '还没有可跳转的档案。';
+        jumpList.appendChild(empty);
+      } else {
+        jumpList.appendChild(frag);
+      }
+      if (jumpMeta) jumpMeta.textContent = total ? total + ' 份档案' : '';
+    }
+
+    function markCurrent() {
+      items.forEach(function (it) {
+        it.btn.classList.toggle('current', it.page === cur);
+        it.btn.setAttribute('aria-current', it.page === cur ? 'true' : 'false');
+      });
+    }
 
     function render() {
       pages.forEach(function (page, i) {
@@ -1935,17 +2091,97 @@
         void page.offsetWidth;
         page.style.animation = '';
       });
-      countEl.textContent = pad(cur + 1) + ' / ' + pad(pages.length);
-      prevBtn.disabled = (cur === 0);
-      nextBtn.disabled = (cur === pages.length - 1);
+      groups.forEach(function (g) {
+        g.count.textContent = pad(cur + 1) + ' / ' + pad(pages.length);
+        g.count.setAttribute('aria-label',
+          '第 ' + (cur + 1) + ' 页，共 ' + pages.length + ' 页，点击跳转到指定档案');
+        g.prev.disabled = (cur === 0);
+        g.next.disabled = (cur === pages.length - 1);
+      });
+      if (jump && !jump.hidden) markCurrent();
     }
 
-    prevBtn.addEventListener('click', function () {
-      if (cur > 0) { cur -= 1; render(); }
+    function closeJump(restoreFocus) {
+      if (!jump || jump.hidden) return;
+      var opener = openFor;
+      jump.hidden = true;
+      openFor = null;
+      groups.forEach(function (g) { g.count.setAttribute('aria-expanded', 'false'); });
+      if (restoreFocus && opener) {
+        try { opener.focus({ preventScroll: true }); } catch (e) { opener.focus(); }
+      }
+    }
+
+    function positionJump(btn) {
+      var r = btn.getBoundingClientRect();
+      var w = jump.offsetWidth || 320;
+      var h = jump.offsetHeight || 300;
+      var left = Math.round(r.left + r.width / 2 - w / 2);
+      left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+      var top = Math.round(r.bottom + 8);
+      if (top + h > window.innerHeight - 12) {
+        top = Math.max(12, Math.round(r.top - h - 8));
+      }
+      jump.style.left = left + 'px';
+      jump.style.top = top + 'px';
+    }
+
+    function openJump(btn) {
+      if (!jump || !jumpList) return;
+      if (openFor === btn && !jump.hidden) { closeJump(); return; }
+      closeJump();
+      buildJumpList();
+      markCurrent();
+      jump.hidden = false;
+      openFor = btn;
+      btn.setAttribute('aria-expanded', 'true');
+      positionJump(btn);
+      var first = jumpList.querySelector('.fc-jump-item.current') ||
+        jumpList.querySelector('.fc-jump-item');
+      if (first && first.focus) {
+        try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+      }
+    }
+
+    function jumpTo(pi, card) {
+      closeJump();
+      if (pi !== cur) { cur = pi; render(); }
+      if (!card) return;
+      card.classList.remove('flash');
+      void card.offsetWidth;
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 1600);
+      requestAnimationFrame(function () {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    groups.forEach(function (g) {
+      g.prev.addEventListener('click', function () {
+        if (cur > 0) { cur -= 1; render(); }
+      });
+      g.next.addEventListener('click', function () {
+        if (cur < pages.length - 1) { cur += 1; render(); }
+      });
+      g.count.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openJump(g.count);
+      });
     });
-    nextBtn.addEventListener('click', function () {
-      if (cur < pages.length - 1) { cur += 1; render(); }
+
+    document.addEventListener('pointerdown', function (e) {
+      if (!jump || jump.hidden) return;
+      if (jump.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('button.fc-count')) return;
+      closeJump();
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeJump(true);
     });
+
+    window.addEventListener('resize', closeJump);
+    window.addEventListener('scroll', closeJump, { passive: true });
 
     render();
   })();
